@@ -24,17 +24,16 @@ The **Automated Wrestling Revolution Video Pipeline** follows strict software en
  ┌───────────┴─────────────────────────────────────────────────────────────────┐
  │ 1. Ingestion: Google Drive API v3 (Strict safety boundary lock)            │
  │ 2. Privacy Guard: Redacts real phone/OS popups (preserves HUD/username)    │
- │ 3. Gameplay AI: 1-sec sleek action cues ("Global Map", "Crafting", etc.)   │
- │ 4. Audio Engine: CC-BY 4.0 tracks with dynamic sidechain ducking           │
- │ 5. Commentary Engine: Edge-TTS neural commentary walkthrough (Hinglish/English switch) │
- │ 6. Video Processor: FFmpeg composite render (veryfast preset, 60fps)        │
- │ 7. Queue Manager: Calculates next open slot (2/day weekdays, 3/day weekends)│
- │ 8. Publisher: YouTube Data API v3 upload as Private with native publishAt  │
- │ 9. Playlist Manager: Dedicated playlist auto-discovery & video assignment   │
- │ 10. Input Cleanup: Immediately deletes raw video from Drive Input          │
- │ 11. Drive Output: Uploads video & metadata to Output/videos & Output/meta  │
- │ 12. Notifier: Google Gmail API v1 rich HTML notification dispatch          │
- │ 13. Queue & History Tracker: Persists data/publishing_queue.json & history │
+ │ 3. Gameplay AI: 1-sec action cues ("Main Event Entrance", "Finisher", etc.)│
+ │ 4. Audio Engine: Original gameplay audio default (optional BGM/Commentary) │
+ │ 5. Video Processor: FFmpeg composite render (veryfast preset, 60fps)        │
+ │ 6. Queue Manager: Calculates next open slot (2/day weekdays, 3/day weekends)│
+ │ 7. Publisher: YouTube Data API v3 upload as Private with native publishAt  │
+ │ 8. Playlist Manager: Dedicated playlist auto-discovery & video assignment   │
+ │ 9. Input Cleanup: Immediately deletes raw video from Drive Input          │
+ │ 10. Drive Output: Uploads video & metadata to Output/videos & Output/meta  │
+ │ 11. Notifier: Google Gmail API v1 rich HTML notification dispatch          │
+ │ 12. Queue & History Tracker: Persists data/publishing_queue.json & history │
  └───────────┬─────────────────────────────────────────────────────────────────┘
              │
              ├──► [ YouTube Channel (Uploaded Private, Scheduled for Public Release) ]

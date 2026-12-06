@@ -5,24 +5,24 @@ An automated, modular, cloud-friendly workflow for processing and publishing *Wr
 ## Overview
 
 The pipeline automates the end-to-end publishing journey:
-1. **Google Drive & Local Ingestion**: Monitors incoming gameplay video uploads (`Input/Input 1`), paginating Drive queries and sorting chronologically by mobile device recording timestamp (`ScreenRecording_MM-DD-YYYY HH-MM-SS`) with automatic historical backfill priority to preserve series storyline continuity and sequential episode numbering.
-2. **Privacy Protection, Automated Ad Cutting & Motion Idle Trimming**: Scans video frames to detect and cleanly excise in-game mobile commercial advertisements and redacts sensitive popups, while automatically detecting motionless player inactivity and clipping out dead time via adaptive OpenCV frame differencing and FFmpeg `freezedetect` to keep gameplay fast-paced and continuous.
-3. **Gameplay Context & Native YouTube Closed Captions (CC)**: Generates synchronized chapter markers and standard `.srt` closed captions uploaded directly to YouTube's native CC player, keeping video frames clean and pristine without burned-in visual clutter covering the gameplay.
-4. **Human-Cadence Voice Commentary, Millisecond Caption Sync & Multi-Language Dubbing**: Generates continuous, domain-grounded survival walkthrough commentary dynamically ducked over royalty-free background music via FFmpeg sidechain compression. Features a configurable language switch (`COMMENTARY_LANGUAGE="hi"` or `"en"`) with natural un-warped Hinglish narration (`en-IN-PrabhatNeural`, +0Hz pitch, +2% speed) and expressive English V2 Multilingual neural voices (`en-US-BrianMultilingualNeural`, `en-US-AndrewMultilingualNeural`) mastered with studio-air EQ (`85Hz–13.5kHz`). Captures live `WordBoundary` timestamps with post-intro/premiere offset alignment so closed captions and Shorts captions stay locked to every spoken phrase, alongside multi-language dubs (German, Spanish, Russian, French) and zero-risk cloud voice cloning fallback.
-5. **Survivor Profile Branding & Clan Recruitment**: Displays verified Survivor Dossier branding (`adistar656 | #9045 | Stark029`) via Option A (3.5s cinematic bumper) or Option B (tactical HUD overlay) while strictly protecting privacy by keeping the username visual only (never spoken aloud), with automatic clan recruitment invitations in descriptions and comments.
-6. **Royalty-Free Audio Engine**: Integrates a curated catalog of 20 royalty-free survival and gaming tracks, seamlessly looping and ducking background music.
-7. **FFmpeg Video Composite**: Hardcodes stylized subtitles and renders high-definition, YouTube-optimized video with standardized naming convention (`<Title>_Processed_<DDMMYYYY>.mp4`).
-8. **Automated Companion YouTube Shorts (Priority 8 & P4 Instant Hook)**: Automatically extracts viral gameplay moments, rendering 9:16 vertical 1080x1920 mobile Shorts with ambient blurred backdrops, zero-delay Frame-1 action cuts, eye-grabbing top urgency indicator banners, and high-conversion "WATCH FULL EPISODE" call-to-action buttons, scheduled for release (+8 hours after main episode) with auto-pinned comments linking back to the full walkthrough.
-9. **AI Metadata & Mobile Title Optimization (P1 & P2)**: Crafts tailored, front-loaded YouTube titles strictly under 55 characters to eliminate mobile ellipsis cutoff, backed by a 30-episode historical lookback and dynamic event extraction that eliminates title repetition across consecutive uploads. Generates structured descriptions with concise chapter timestamps, game tags, and music licensing attributions.
-10. **YouTube Publishing & Suggested Video Thumbnail Optimization (P3)**: Uploads directly to YouTube via YouTube Data API v3 with automated custom HD thumbnails featuring 1 dominant focal point, cinematic color grading, and 2–3 words of high-contrast complementary text badge designed for maximum CTR in small sidebar feeds, alongside multi-language closed captions.
-11. **Notifications & Periodic Reporting**: Delivers immediate email alerts upon completion/failure, plus automated weekly and monthly aggregation reports.
+1. **Google Drive & Local Ingestion**: Monitors incoming gameplay video uploads (`Input/`), paginating Drive queries and sorting chronologically by mobile device recording timestamp (`ScreenRecording_MM-DD-YYYY HH-MM-SS`) with automatic historical backfill priority and strict folder containment locked to `MyDrive -> youtube-projects -> Wrestling-Revolution`.
+2. **Privacy Filter First (Optional Ad/Idle Trimming)**: Runs OCR privacy scanning (`PRIVACY_SCAN_ENABLED="true"`) to blur/redact sensitive notifications and personal popups while keeping idle/delayed-time trimming disabled by default (`REMOVE_IDLE_SEGMENTS="false"`).
+3. **Gameplay Context & Native YouTube Closed Captions (CC)**: Generates synchronized chapter markers and `.srt` closed captions uploaded directly to YouTube's native CC player, keeping video frames clean without burned-in visual clutter (`BURN_IN_SUBTITLES="false"`).
+4. **Original Gameplay Audio Default & Optional Commentary**: Preserves 100% original gameplay audio by default (`MUTE_RAW_AUDIO="false"`, `ENABLE_BGM_SOUNDTRACK="false"`, `ENABLE_VOICE_COMMENTARY="false"`) with zero third-party copyrighted audio or trademarked tags, while keeping full pro-wrestling commentary & multi-language dubbing ready when enabled.
+5. **Clean Video Entry (Profile Screen Disabled)**: Defaults to `INTRO_STYLE="none"` and `EXPOSE_PLAYER_PROFILE="false"` so gameplay starts directly without profile bumpers or overlays.
+6. **Zero-Copyright Procedural Outro Tail**: Appends a 9.5s *Wrestling Revolution* animated Like/Share/Subscribe outro (`assets/animations/like_share_subscribe_endcredits.mp4`) backed by procedural FFmpeg chime/pad synthesis.
+7. **FFmpeg Video Composite**: Renders high-definition `1080p` 60fps YouTube-optimized MP4 output with non-intrusive Like/Subscribe toast overlays (`<Title>_Processed_<DDMMYYYY>.mp4`).
+8. **Automated Companion YouTube Shorts**: Extracts highlight gameplay moments into 9:16 vertical `1080x1920` mobile Shorts with blurred stadium backdrops, Frame-1 action cuts, urgency banners, and callout badges, assigned to `Wrestling Revolution — Shorts`.
+9. **AI Metadata & Mobile Title Optimization**: Crafts front-loaded YouTube titles under 55 characters with anti-repetition guards, dynamic chapter timestamps, multi-language metadata localizations, and copyright/trademark-safe pro-wrestling hashtags.
+10. **YouTube Publishing & `WRESTLING REVOLUTION 3D` Thumbnails**: Crops center ring action cleanly (removing mobile touch buttons & HP bars) and applies ring-apron banner branding with raised crimson fist emblem, distressed stencil logo, extruded metallic `3D` block, paint-splatter `#EP` badge, and 2–3 word hook pill inspired by `sample-thumbnail.jpeg`.
+11. **Notifications & Periodic Reporting**: Delivers Gmail API alerts upon completion/failure, plus automated weekly and monthly reports.
 
 ---
 
 ## Directory Structure
 
-```
-LastDayOnEarth/
+```text
+yt-wrestlingrevolution3d/
 ├── .github/workflows/          # GitHub Actions CI/CD & Cron jobs
 ├── config/
 │   ├── music_library.json     # 20 curated royalty-free tracks catalog

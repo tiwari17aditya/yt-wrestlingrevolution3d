@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-07
+
+### Changed & Improved
+- **Original Video Audio & Zero-Copyright Mode (`src/config.py`, `src/main.py`, `src/processor/outro_generator.py`, `src/publisher/metadata_generator.py`, `.github/workflows/scheduled_pipeline.yml`)**:
+  - Set `MUTE_RAW_AUDIO="false"`, `ENABLE_BGM_SOUNDTRACK="false"`, and `ENABLE_VOICE_COMMENTARY="false"` by default so raw gameplay audio passes through unmodified without third-party copyrighted BGM or music attributions.
+  - Updated `OutroTailGenerator.render_outro_clip()` to synthesize copyright-free procedural FFmpeg `lavfi` chord + bell chimes by default (`assets/animations/like_share_subscribe_endcredits.mp4` regenerated with Wrestling Revolution copy).
+  - Scrubbed third-party wrestling trademark hashtags from `DynamicTagGenerator`.
+- **Streamlined Filters & Direct Gameplay Entry (`src/config.py`, `.env.example`, `.github/workflows/scheduled_pipeline.yml`)**:
+  - Enabled privacy redaction filter (`PRIVACY_SCAN_ENABLED="true"`, with `tesseract-ocr` restored in GitHub Actions) while skipping idle/delayed-time trimming (`REMOVE_IDLE_SEGMENTS="false"`) and disabling the intro profile details bumper (`INTRO_STYLE="none"`, `EXPOSE_PLAYER_PROFILE="false"`).
+- **`WRESTLING REVOLUTION 3D` Thumbnail Overhaul (`src/processor/cinematic_branding.py`, `src/processor/thumbnail_generator.py`)**:
+  - Updated frame crop (`crop=iw*0.64:ih*0.64`) to remove mobile HUD buttons/HP bars and redesigned branding with ring-apron footer, geometric red fist vector emblem, distressed `WRESTLING REVOLUTION` typography, metallic `3D` block badge, splatter `#EP` pill, and 2–3 word hook badge matching `sample-thumbnail.jpeg`.
+- **Reliability & GitHub Actions Sync (`src/audio/commentary_engine.py`, `src/publisher/youtube_client.py`, `src/main.py`, `scripts/sync_github_secrets.py`, `scripts/setup_google_auth.py`)**:
+  - Switched Russian TTS voice to `ru-RU-SvetlanaNeural` and added a `45s` `asyncio.wait_for` timeout in `_synthesize_single_cue`.
+  - Added exact-size local download reuse, `default=str` JSON metadata serialization, authenticated `youtube` service passing on Short comment helpers, and repo target alignment (`tiwari17aditya/yt-wrestlingrevolution3d`).
+
 ## [1.0.0] - 2026-12-06
 
 ### Added
