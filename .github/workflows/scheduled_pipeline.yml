@@ -1,0 +1,152 @@
+name: Scheduled Wrestling Revolution Video Pipeline
+
+on:
+  # Scheduled Google Drive polling aligned with creator release rhythm
+  schedule:
+    # Weekdays: 4 runs a day (1 video per run = 4 videos/day safely spread out):
+    # 11:00 AM [05:30 UTC], 2:30 PM [09:00 UTC], 6:00 PM [12:30 UTC], 9:30 PM [16:00 UTC] IST
+    - cron: '30 5,9,12,16 * * 1-5'
+    # Weekends: 4 times a day (1 video per run = 4 videos/day):
+    # 11:00 AM [05:30 UTC], 2:00 PM [08:30 UTC], 5:00 PM [11:30 UTC], 8:00 PM [14:30 UTC] IST
+    - cron: '30 5,8,11,14 * * 6,0'
+
+  # Allow manual trigger anytime via GitHub UI
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (Inspect Google Drive without downloading or processing)'
+        required: false
+        type: boolean
+        default: false
+      upload:
+        description: 'Upload processed video to YouTube'
+        required: false
+        type: boolean
+        default: true
+      limit:
+        description: 'Maximum videos to process in this run'
+        required: false
+        type: number
+  # Prevent concurrent execution: jobs never overlap, and in-progress processing is strictly preserved
+concurrency:
+  group: wr-video-processing-pipeline
+  cancel-in-progress: false
+
+jobs:
+  check-and-process:
+    name: Check Drive & Process Video
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install FFmpeg, Tesseract OCR & Fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg tesseract-ocr fonts-dejavu fonts-liberation
+
+      - name: Install Python Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Ensure CC0 Soundtrack Library is Present
+        run: |
+          python -c "from pathlib import Path; files = list(Path('config/audio').glob('*.mp3')); assert len(files) >= 5, f'Found {len(files)} files'" || python scripts/generate_safe_ambient_theme.py
+
+      - name: Sync Static Video & Audio Assets from Google Drive
+        env:
+          GCP_CLIENT_ID: ${{ secrets.GCP_CLIENT_ID }}
+          GCP_CLIENT_SECRET: ${{ secrets.GCP_CLIENT_SECRET }}
+          GCP_REFRESH_TOKEN: ${{ secrets.GCP_REFRESH_TOKEN }}
+          GDRIVE_PARENT_FOLDER_NAME: "youtube-projects"
+          GDRIVE_PROJECT_FOLDER_NAME: "Wrestling-Revolution"
+          GDRIVE_ASSETS_FOLDER_NAME: "Assets"
+        run: |
+          python -m src.main sync-assets --download || echo "Asset sync warning: will use local bundled assets if available"
+
+      - name: Run Pipeline Scheduled Task
+        env:
+          GCP_CLIENT_ID: ${{ secrets.GCP_CLIENT_ID }}
+          GCP_CLIENT_SECRET: ${{ secrets.GCP_CLIENT_SECRET }}
+          GCP_REFRESH_TOKEN: ${{ secrets.GCP_REFRESH_TOKEN }}
+          GMAIL_SENDER: ${{ secrets.GMAIL_SENDER || 'addytiwari3@gmail.com' }}
+          NOTIFICATION_RECIPIENTS: ${{ secrets.NOTIFICATION_RECIPIENTS || 'addytiwari3@gmail.com' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GDRIVE_PARENT_FOLDER_NAME: "youtube-projects"
+          GDRIVE_PROJECT_FOLDER_NAME: "Wrestling-Revolution"
+          GDRIVE_INPUT_FOLDER_NAME: "Input"
+          GDRIVE_PROCESSED_FOLDER_NAME: "Processed"
+          GDRIVE_ASSETS_FOLDER_NAME: "Assets"
+          YOUTUBE_PLAYLIST_TITLE: "Wrestling Revolution — Official Gameplay Series"
+          SHORTS_PLAYLIST_TITLE: "Wrestling Revolution — Shorts"
+          SERIES_TITLE: "Wrestling Revolution"
+          SERIES_PREFIX: "WR"
+          EXPOSE_PLAYER_PROFILE: "false"
+          INTRO_STYLE: "none"
+          INTRO_BG_PATH: "assets/backgrounds/wr_cover_art.jpg"
+          YOUTUBE_PRIVACY_STATUS: "private"
+          YOUTUBE_SCHEDULED_PUBLISH: "true"
+          VIDEO_PRESET: "veryfast"
+          ENVIRONMENT: "production"
+          LOG_LEVEL: "INFO"
+          ENABLE_VOICE_COMMENTARY: "false"
+          ENABLE_BGM_SOUNDTRACK: "false"
+          MUTE_RAW_AUDIO: "false"
+          COMMENTARY_LANGUAGE: "hi"
+          COMMENTARY_PERSONA: "casual"
+          COMMENTARY_VOICE: "en-IN-PrabhatNeural"
+          COMMENTARY_VOLUME_BOOST_DB: "+1dB"
+          COMMENTARY_RATE: "+2%"
+          COMMENTARY_PITCH: "+0Hz"
+          COMMENTARY_INCLUDE_BGM: "true"
+          COMMENTARY_BGM_VOLUME_DB: "-22dB"
+          COMMENTARY_DUCKING_RATIO: "3.5"
+          COMMENTARY_MIN_CUE_INTERVAL: "25.0"
+          PRIVACY_SCAN_ENABLED: "true"
+          REMOVE_IDLE_SEGMENTS: "false"
+          MIN_IDLE_DURATION: "15.0"
+          BURN_IN_SUBTITLES: "false"
+        run: |
+          EXTRA_ARGS=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            EXTRA_ARGS="$EXTRA_ARGS --dry-run"
+          fi
+          if [ "${{ github.event.inputs.upload }}" = "false" ]; then
+            EXTRA_ARGS="$EXTRA_ARGS --no-upload"
+          fi
+          LIMIT="${{ github.event.inputs.limit }}"
+          if [ -z "$LIMIT" ] || [ "$LIMIT" = "null" ]; then
+            # Default to 1 video per run to guarantee completion well within runner memory and timeout limits
+            LIMIT="1"
+          else
+            # Strip decimal fraction if passed as float by GitHub Actions (e.g. '3.0' -> '3')
+            LIMIT="${LIMIT%.*}"
+          fi
+          EXTRA_ARGS="$EXTRA_ARGS --limit $LIMIT"
+
+          echo "Executing: python -m src.main drive-cron $EXTRA_ARGS"
+          python -m src.main drive-cron $EXTRA_ARGS
+
+      - name: Persist Series Tracker & History Changes
+        if: always()
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/series_tracker.json data/publishing_queue.json data/history.json data/thumbnails/ || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: persist series tracker & history updates [skip ci]"
+            git pull --rebase origin main || true
+            git push origin HEAD || true
+          fi
