@@ -1,5 +1,13 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 1,
-  "completed_episodes": []
+  "current_episode": 2,
+  "completed_episodes": [
+    {
+      "episode": 1,
+      "title": "Finisher & Adrenaline Rush! | WR #1",
+      "video_id": "l7sprZ1shuo",
+      "youtube_url": "https://youtu.be/l7sprZ1shuo",
+      "job_id": "l7sprZ1shuo"
+    }
+  ]
 }
