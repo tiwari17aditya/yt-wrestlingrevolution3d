@@ -1,234 +1,280 @@
-"""Automated Gmail Label and Filter Setup for Wrestling Revolution Pipeline.
+#!/usr/bin/env python3
+"""Wrestling Revolution - Gmail Rules & Label Automation Engine (Pulse Vector Standard).
 
-This script uses the Gmail API to automatically:
-1. Create the parent label 'wrestlingRevolution-yt'
-2. Create nested sub-labels:
-   - 'wrestlingRevolution-yt/Success'
-   - 'wrestlingRevolution-yt/Weekly Reports'
-   - 'wrestlingRevolution-yt/Monthly Reports'
-   - 'wrestlingRevolution-yt/Alerts'
-3. Create Gmail filters to automatically categorize incoming pipeline emails:
-   - Upload success notifications -> 'wrestlingRevolution-yt/Success'
-   - Weekly summary reports -> 'wrestlingRevolution-yt/Weekly Reports'
-   - Monthly summary reports -> 'wrestlingRevolution-yt/Monthly Reports'
-   - Critical pipeline failures -> 'wrestlingRevolution-yt/Alerts'
+1. Connects to Gmail via IMAP using SMTP_USER & SMTP_APP_PASSWORD (or Gmail API if authorized).
+2. Creates clean hierarchical Gmail labels under "Wrestling Revolution":
+   - Wrestling Revolution
+   - Wrestling Revolution/Success
+   - Wrestling Revolution/Weekly Reports
+   - Wrestling Revolution/Monthly Reports
+   - Wrestling Revolution/Alerts
+   - Wrestling Revolution/GitHub Actions
+3. Retroactively labels, archives (removes Inbox), and unmarks Important on matching emails.
+4. Generates standard XML import file (config/gmail_filters.xml) for 1-click Gmail Filter automation.
 """
 
+import email
+import imaplib
 import json
 import os
-import re
+import pathlib
 import sys
-from pathlib import Path
-from typing import Dict, Any, List
+import xml.sax.saxutils
+from datetime import datetime, timezone
+from email.header import decode_header
+from typing import Any, Dict, List
 
-from google.oauth2.credentials import Credentials
-from google_auth_oauthlib.flow import InstalledAppFlow
-from googleapiclient.discovery import build
-from googleapiclient.errors import HttpError
+import dotenv
 
-SCOPES = [
-    "https://www.googleapis.com/auth/drive",
-    "https://www.googleapis.com/auth/youtube.upload",
-    "https://www.googleapis.com/auth/youtube.force-ssl",
-    "https://www.googleapis.com/auth/gmail.send",
-    "https://www.googleapis.com/auth/gmail.labels",
-    "https://www.googleapis.com/auth/gmail.settings.basic",
-]
+ROOT_DIR = pathlib.Path(__file__).resolve().parent.parent
+dotenv.load_dotenv(ROOT_DIR / ".env")
 
+PARENT_LABEL = "Wrestling Revolution"
 TARGET_LABELS = [
-    "wrestlingRevolution-yt",
-    "wrestlingRevolution-yt/Success",
-    "wrestlingRevolution-yt/Weekly Reports",
-    "wrestlingRevolution-yt/Monthly Reports",
-    "wrestlingRevolution-yt/Alerts",
+    PARENT_LABEL,
+    f"{PARENT_LABEL}/Success",
+    f"{PARENT_LABEL}/Weekly Reports",
+    f"{PARENT_LABEL}/Monthly Reports",
+    f"{PARENT_LABEL}/Alerts",
+    f"{PARENT_LABEL}/GitHub Actions",
 ]
 
 
-def get_credentials() -> Credentials:
-    """Load existing token or run OAuth flow if insufficient scopes."""
-    token_path = Path("config/token.json")
-    creds = None
-
-    if token_path.exists():
-        try:
-            with open(token_path, "r", encoding="utf-8") as f:
-                data = json.load(f)
-            
-            existing_scopes = set(data.get("scopes", []))
-            required_scopes = set(SCOPES)
-
-            # Check if all required scopes are present
-            if required_scopes.issubset(existing_scopes):
-                creds = Credentials.from_authorized_user_info(data, SCOPES)
-        except Exception:
-            creds = None
-
-    if not creds or not creds.valid:
-        print("\n[INFO] Gmail Settings & Labels authorization required.")
-        candidate_secrets = list(Path("config").glob("client_secret*.json"))
-        client_secrets_path = candidate_secrets[0] if candidate_secrets else Path("config/client_secrets.json")
-
-        if client_secrets_path.exists():
-            print(f"[OK] Using client secret from: {client_secrets_path}")
-            flow = InstalledAppFlow.from_client_secrets_file(str(client_secrets_path), SCOPES)
+def _clean_header(val: str) -> str:
+    if not val:
+        return ""
+    res = []
+    for part, enc in decode_header(val):
+        if isinstance(part, bytes):
+            res.append(part.decode(enc or "utf-8", errors="replace"))
         else:
-            client_id = os.getenv("GCP_CLIENT_ID")
-            client_secret = os.getenv("GCP_CLIENT_SECRET")
-            if not client_id or not client_secret:
-                print("[ERROR] No client secret file or GCP_CLIENT_ID / GCP_CLIENT_SECRET found.")
-                sys.exit(1)
-            client_config = {
-                "installed": {
-                    "client_id": client_id,
-                    "client_secret": client_secret,
-                    "auth_uri": "https://accounts.google.com/o/oauth2/auth",
-                    "token_uri": "https://oauth2.googleapis.com/token",
-                    "redirect_uris": ["http://localhost"],
-                }
-            }
-            flow = InstalledAppFlow.from_client_config(client_config, SCOPES)
-
-        print("[ACTION] Opening browser for one-click approval...")
-        creds = flow.run_local_server(port=0)
-
-        # Save updated token
-        token_path.parent.mkdir(parents=True, exist_ok=True)
-        with open(token_path, "w", encoding="utf-8") as f:
-            f.write(creds.to_json())
-        print(f"[SUCCESS] Updated token saved to {token_path}")
-
-        # Update .env refresh token
-        env_path = Path(".env")
-        if env_path.exists() and creds.refresh_token:
-            content = env_path.read_text(encoding="utf-8")
-            content = re.sub(
-                r'GCP_REFRESH_TOKEN=.*',
-                f'GCP_REFRESH_TOKEN="{creds.refresh_token}"',
-                content,
-            )
-            env_path.write_text(content, encoding="utf-8")
-
-    return creds
+            res.append(str(part))
+    return "".join(res)
 
 
-def ensure_labels(service: Any) -> Dict[str, str]:
-    """Ensure all target labels exist in Gmail, returning a map of name -> ID."""
-    print("\n--- Step 1: Checking and Creating Labels ---")
-    results = service.users().labels().list(userId="me").execute()
-    existing = {l["name"]: l["id"] for l in results.get("labels", [])}
-    
-    label_map = {}
-    for label_name in TARGET_LABELS:
-        if label_name in existing:
-            print(f" [EXISTS] Label: {label_name} (ID: {existing[label_name]})")
-            label_map[label_name] = existing[label_name]
+def ensure_labels_imap(m: imaplib.IMAP4_SSL) -> List[str]:
+    """Ensures all hierarchical labels exist in Gmail via IMAP."""
+    print(f"Checking and creating Gmail labels under '{PARENT_LABEL}'...")
+    _, folders_raw = m.list()
+    existing_folders = set()
+    for f in folders_raw:
+        folder_str = f.decode("utf-8", errors="replace")
+        parts = folder_str.split(' "/" ')
+        if len(parts) == 2:
+            existing_folders.add(parts[1].strip('"'))
         else:
-            body = {
-                "name": label_name,
-                "labelListVisibility": "labelShow",
-                "messageListVisibility": "show",
-            }
-            created = service.users().labels().create(userId="me", body=body).execute()
-            print(f" [CREATED] Label: {label_name} (ID: {created['id']})")
-            label_map[label_name] = created["id"]
-            existing[label_name] = created["id"]
+            existing_folders.add(folder_str.strip('"'))
 
-    return label_map
+    created: List[str] = []
+    for label in TARGET_LABELS:
+        if label not in existing_folders:
+            res, data = m.create(f'"{label}"')
+            if res == "OK":
+                print(f"  [CREATED] Label: '{label}'")
+                created.append(label)
+            else:
+                print(f"  [WARN] Could not create '{label}': {data}")
+        else:
+            print(f"  [EXISTS] Label: '{label}'")
+    return created
 
 
-def ensure_filters(service: Any, label_map: Dict[str, str]) -> None:
-    """Create the filters for Success, Weekly, Monthly, and Alerts."""
-    print("\n--- Step 2: Creating Mail Filters ---")
-    
-    # Get existing filters
-    existing_filters_resp = service.users().settings().filters().list(userId="me").execute()
-    existing_filters = existing_filters_resp.get("filter", [])
+def organize_existing_emails_imap(m: imaplib.IMAP4_SSL) -> Dict[str, int]:
+    """Scans All Mail and Spam, labels matching emails, archives from Inbox, and unmarks Important."""
+    print("\nScanning All Mail to label, archive, and unmark existing Wrestling Revolution emails...")
+    counts = {
+        "success": 0,
+        "weekly": 0,
+        "monthly": 0,
+        "alerts": 0,
+        "github": 0,
+        "general": 0,
+    }
 
-    filters_to_create = [
+    all_ids_by_box: Dict[str, set] = {}
+    for box in ('"[Gmail]/All Mail"', '"[Gmail]/Spam"'):
+        st, _ = m.select(box, readonly=False)
+        if st != "OK":
+            continue
+        matched = set()
+        for q in (
+            'BODY "Wrestling Revolution"',
+            'SUBJECT "Wrestling Revolution"',
+            'TEXT "yt-wrestlingrevolution3d"',
+        ):
+            r, d = m.search(None, q)
+            if r == "OK" and d and d[0]:
+                for mid in d[0].split():
+                    matched.add(mid)
+        all_ids_by_box[box] = matched
+
+    for box, mids in all_ids_by_box.items():
+        if not mids:
+            continue
+        m.select(box, readonly=False)
+        for mid in sorted(list(mids), key=lambda x: int(x), reverse=True):
+            res, msg_data = m.fetch(mid, "(X-GM-LABELS RFC822.HEADER)")
+            if res != "OK":
+                continue
+
+            raw_header = b""
+            for item in msg_data:
+                if isinstance(item, tuple) and len(item) > 1 and isinstance(item[1], bytes):
+                    raw_header = item[1]
+
+            msg = email.message_from_bytes(raw_header)
+            subject = _clean_header(msg.get("Subject", ""))
+            sub_lower = subject.lower()
+            from_lower = _clean_header(msg.get("From", "")).lower()
+
+            labels_to_add = [f'"{PARENT_LABEL}"']
+            cat = "general"
+
+            if "[alert]" in sub_lower or "[failed]" in sub_lower or "pipeline failed" in sub_lower or "run failed" in sub_lower:
+                labels_to_add.append(f'"{PARENT_LABEL}/Alerts"')
+                cat = "alerts"
+                if "github" in from_lower or "yt-wrestlingrevolution3d" in sub_lower:
+                    labels_to_add.append(f'"{PARENT_LABEL}/GitHub Actions"')
+            elif "yt-wrestlingrevolution3d" in sub_lower or "github" in from_lower:
+                labels_to_add.append(f'"{PARENT_LABEL}/GitHub Actions"')
+                cat = "github"
+            elif "weekly report" in sub_lower or "[weekly report]" in sub_lower:
+                labels_to_add.append(f'"{PARENT_LABEL}/Weekly Reports"')
+                cat = "weekly"
+            elif "monthly report" in sub_lower or "[monthly report]" in sub_lower:
+                labels_to_add.append(f'"{PARENT_LABEL}/Monthly Reports"')
+                cat = "monthly"
+            elif "[success]" in sub_lower or "published to youtube" in sub_lower:
+                labels_to_add.append(f'"{PARENT_LABEL}/Success"')
+                cat = "success"
+
+            label_arg = f"({' '.join(labels_to_add)})"
+            store_res, _ = m.store(mid, "+X-GM-LABELS", label_arg)
+            m.store(mid, "-X-GM-LABELS", "(\\Inbox)")
+            m.store(mid, "-X-GM-LABELS", "(\\Important)")
+            if box == '"[Gmail]/Spam"':
+                m.store(mid, "-X-GM-LABELS", "(\\Spam)")
+            if store_res == "OK":
+                counts[cat] += 1
+                print(f"  [FILED:{cat.upper()}] {subject[:60]} -> {', '.join(labels_to_add)}")
+
+    print("\nSummary of Organized Emails:")
+    for k, v in counts.items():
+        print(f"  - {k}: {v}")
+    return counts
+
+
+def generate_gmail_filters_xml(output_path: pathlib.Path) -> pathlib.Path:
+    """Generates clean XML Gmail filter definitions matching Pulse Vector hygiene rules."""
+    now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    entries = [
         {
-            "name": "Success & Published Notifications",
-            "criteria": {
-                "subject": '[SUCCESS] OR "Published to YouTube"',
-                "query": '"Wrestling Revolution"',
-            },
-            "action": {
-                "addLabelIds": [label_map["wrestlingRevolution-yt/Success"]],
-                "removeLabelIds": ["SPAM"],
-            },
+            "id": "wr_success_notifications",
+            "title": "Wrestling Revolution Upload Success Notifications",
+            "subject": '[SUCCESS] OR "Published to YouTube"',
+            "hasTheWord": '"Wrestling Revolution" OR "Wrestling Revolution Pipeline" OR "| WR #"',
+            "label": f"{PARENT_LABEL}/Success",
         },
         {
-            "name": "Weekly Reports",
-            "criteria": {
-                "subject": '"Weekly Report" OR "[WEEKLY REPORT]"',
-                "query": '"Wrestling Revolution"',
-            },
-            "action": {
-                "addLabelIds": [label_map["wrestlingRevolution-yt/Weekly Reports"]],
-                "removeLabelIds": ["SPAM"],
-            },
+            "id": "wr_weekly_reports",
+            "title": "Wrestling Revolution Weekly Pipeline Reports",
+            "subject": '"Weekly Report" OR "[WEEKLY REPORT]"',
+            "hasTheWord": '"Wrestling Revolution"',
+            "label": f"{PARENT_LABEL}/Weekly Reports",
         },
         {
-            "name": "Monthly Reports",
-            "criteria": {
-                "subject": '"Monthly Report" OR "[MONTHLY REPORT]"',
-                "query": '"Wrestling Revolution"',
-            },
-            "action": {
-                "addLabelIds": [label_map["wrestlingRevolution-yt/Monthly Reports"]],
-                "removeLabelIds": ["SPAM"],
-            },
+            "id": "wr_monthly_reports",
+            "title": "Wrestling Revolution Monthly Pipeline Reports",
+            "subject": '"Monthly Report" OR "[MONTHLY REPORT]"',
+            "hasTheWord": '"Wrestling Revolution"',
+            "label": f"{PARENT_LABEL}/Monthly Reports",
         },
         {
-            "name": "Pipeline Alerts & Failures",
-            "criteria": {
-                "subject": '[ALERT] OR [FAILED] OR "Pipeline Failed"',
-                "query": '"Wrestling Revolution"',
-            },
-            "action": {
-                "addLabelIds": [label_map["wrestlingRevolution-yt/Alerts"]],
-                "removeLabelIds": ["SPAM"],
-            },
+            "id": "wr_github_actions",
+            "title": "Wrestling Revolution GitHub Actions Notifications",
+            "from": "notifications@github.com",
+            "hasTheWord": "yt-wrestlingrevolution3d",
+            "label": f"{PARENT_LABEL}/GitHub Actions",
+        },
+        {
+            "id": "wr_pipeline_alerts",
+            "title": "Wrestling Revolution Pipeline and CI Failure Alerts",
+            "subject": '[ALERT] OR [FAILED] OR "Pipeline Failed" OR "Run failed"',
+            "hasTheWord": '"Wrestling Revolution" OR yt-wrestlingrevolution3d',
+            "label": f"{PARENT_LABEL}/Alerts",
+        },
+        {
+            "id": "wr_general",
+            "title": "All Wrestling Revolution General Pipeline Emails",
+            "hasTheWord": '"Wrestling Revolution Pipeline" OR "Wrestling Revolution Cloud Video Pipeline" OR "Wrestling Revolution Automated Pipeline"',
+            "label": PARENT_LABEL,
         },
     ]
 
-    for f_def in filters_to_create:
-        # Check if identical query already exists
-        target_subject = f_def["criteria"].get("subject", "")
-        already_exists = False
-        for ef in existing_filters:
-            crit = ef.get("criteria", {})
-            if crit.get("subject") == target_subject:
-                already_exists = True
-                break
+    xml_lines = [
+        "<?xml version='1.0' encoding='UTF-8'?>",
+        "<feed xmlns='http://www.w3.org/2005/Atom' xmlns:apps='http://schemas.google.com/apps/2006'>",
+        "  <title>Wrestling Revolution Mail Filters</title>",
+        "  <id>tag:mail.google.com,2008:filters:</id>",
+        f"  <updated>{now_iso}</updated>",
+        "  <author>",
+        "    <name>Gmail</name>",
+        "    <email>no-reply@gmail.com</email>",
+        "  </author>",
+    ]
 
-        if already_exists:
-            print(f" [EXISTS] Filter: {f_def['name']} (Subject: {target_subject})")
-            continue
+    for e in entries:
+        xml_lines.extend([
+            "  <entry>",
+            "    <category term='filter'></category>",
+            f"    <title>{xml.sax.saxutils.escape(e['title'])}</title>",
+            f"    <id>tag:mail.google.com,2008:filter:{e['id']}</id>",
+            f"    <updated>{now_iso}</updated>",
+            "    <content></content>",
+        ])
+        for prop_name in ("from", "subject", "hasTheWord"):
+            if prop_name in e:
+                val = xml.sax.saxutils.escape(e[prop_name], {"'": "&apos;"})
+                xml_lines.append(f"    <apps:property name='{prop_name}' value='{val}'/>")
+        xml_lines.extend([
+            f"    <apps:property name='label' value='{xml.sax.saxutils.escape(e['label'])}'/>",
+            "    <apps:property name='shouldArchive' value='true'/>",
+            "    <apps:property name='shouldNeverMarkAsImportant' value='true'/>",
+            "    <apps:property name='shouldNeverSpam' value='true'/>",
+            "  </entry>",
+        ])
+    xml_lines.append("</feed>")
 
-        try:
-            body = {
-                "criteria": f_def["criteria"],
-                "action": f_def["action"],
-            }
-            res = service.users().settings().filters().create(userId="me", body=body).execute()
-            print(f" [CREATED] Filter: {f_def['name']} (ID: {res.get('id')})")
-        except HttpError as err:
-            print(f" [ERROR] Could not create filter {f_def['name']}: {err}")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text("\n".join(xml_lines) + "\n", encoding="utf-8")
+    print(f"\nGenerated Gmail filter XML at: {output_path}")
+    return output_path
 
 
 def main() -> None:
     print("=" * 65)
-    print("  Wrestling Revolution - Automated Gmail Rules & Folders Setup")
+    print("  Wrestling Revolution - Gmail Rules & Labels Automation")
     print("=" * 65)
-    creds = get_credentials()
-    service = build("gmail", "v1", credentials=creds)
 
-    label_map = ensure_labels(service)
-    ensure_filters(service, label_map)
+    user = os.getenv("SMTP_USER", "")
+    app_pw = os.getenv("SMTP_APP_PASSWORD", "")
 
-    print("\n" + "=" * 65)
-    print("🎉 All Gmail labels and filters successfully configured!")
-    print("=" * 65)
+    if not user or not app_pw:
+        print("[ERROR] Set SMTP_USER and SMTP_APP_PASSWORD in .env (Gmail App Password) to run IMAP setup.")
+        sys.exit(1)
+
+    m = imaplib.IMAP4_SSL("imap.gmail.com", 993)
+    try:
+        m.login(user, app_pw)
+        ensure_labels_imap(m)
+        organize_existing_emails_imap(m)
+    finally:
+        try:
+            m.logout()
+        except Exception:
+            pass
+
+    generate_gmail_filters_xml(ROOT_DIR / "config" / "gmail_filters.xml")
 
 
 if __name__ == "__main__":
