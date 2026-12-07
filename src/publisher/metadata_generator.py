@@ -379,7 +379,8 @@ class DynamicTagGenerator:
         for ht in hashtags:
             clean = ht.lstrip("#")
             if clean.lower().startswith("wr") and len(clean) > 2 and clean[2].isupper():
-                spaced = f"WR {re.sub(r'([a-z])([A-Z])', r'\\1 \\2', clean[2:])}".strip()
+                sub_part = re.sub(r"([a-z])([A-Z])", r"\1 \2", clean[2:])
+                spaced = f"WR {sub_part}".strip()
             else:
                 spaced = re.sub(r"([a-z])([A-Z])", r"\1 \2", clean)
 

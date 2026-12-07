@@ -1,14 +1,13 @@
 name: Scheduled Wrestling Revolution Video Pipeline
 
 on:
-  # Scheduled Google Drive polling aligned with creator release rhythm
+  # Automatic Google Drive Input polling every 30 minutes (safe with concurrency guard; skips cleanly when empty)
   schedule:
-    # Weekdays: 4 runs a day (1 video per run = 4 videos/day safely spread out):
-    # 11:00 AM [05:30 UTC], 2:30 PM [09:00 UTC], 6:00 PM [12:30 UTC], 9:30 PM [16:00 UTC] IST
-    - cron: '30 5,9,12,16 * * 1-5'
-    # Weekends: 4 times a day (1 video per run = 4 videos/day):
-    # 11:00 AM [05:30 UTC], 2:00 PM [08:30 UTC], 5:00 PM [11:30 UTC], 8:00 PM [14:30 UTC] IST
-    - cron: '30 5,8,11,14 * * 6,0'
+    - cron: '*/30 * * * *'
+
+  # Optional instant trigger via Google Apps Script webhook
+  repository_dispatch:
+    types: [drive_upload]
 
   # Allow manual trigger anytime via GitHub UI
   workflow_dispatch:
@@ -46,10 +45,10 @@ jobs:
         with:
           lfs: true
 
-      - name: Set up Python 3.11
+      - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: '3.12'
 
       - name: Install FFmpeg, Tesseract OCR & Fonts
         run: |
