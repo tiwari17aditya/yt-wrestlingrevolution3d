@@ -77,3 +77,43 @@ def test_badge_never_duplicates_verbose_title():
     assert len(badge.split()) <= 3
     assert badge != verbose_title
     assert badge == "TITLE MATCH!"
+
+
+def test_cover_templates_collection_and_rotation():
+    tdir = Path("data/thumbnails/templates")
+    templates = sorted(tdir.glob("*.jpg"))
+    assert len(templates) == 15, f"Expected 15 cover templates, found {len(templates)}"
+
+    for tpl in templates:
+        with Image.open(tpl) as im:
+            assert im.size == (1280, 720), f"Template {tpl.name} has unexpected size {im.size}"
+
+    tg = ThumbnailGenerator()
+    # Default rotation visits all 15 unique covers cleanly across episodes 1..15
+    default_picks = [tg.select_template(events=[], episode_number=ep) for ep in range(1, 16)]
+    assert all(p is not None for p in default_picks)
+    assert default_picks[0].name == "ring_template.jpg"
+    assert len({p.name for p in default_picks}) == 15
+
+    # Scenario-matched consecutive episodes also rotate without repeats
+    champ_picks = [
+        tg.select_template(events=[DummyEvent("Championship Title Defense")], episode_number=ep)
+        for ep in range(1, 5)
+    ]
+    assert len({p.name for p in champ_picks}) == 4
+
+
+def test_shorts_overlay_multi_theme_variety(tmp_path):
+    from src.processor.shorts_generator import ShortsGenerator
+
+    sg = ShortsGenerator(output_dir=tmp_path)
+    hashes = set()
+    for idx in range(len(sg.SHORT_THEMES)):
+        p = tmp_path / f"overlay_{idx}.png"
+        sg.create_shorts_overlay(p, episode_number=idx + 1, theme_index=idx)
+        assert p.exists()
+        with Image.open(p) as im:
+            assert im.size == (1080, 1920)
+        hashes.add(p.read_bytes())
+
+    assert len(hashes) == len(sg.SHORT_THEMES)

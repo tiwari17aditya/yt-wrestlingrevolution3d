@@ -286,6 +286,55 @@ class ThumbnailGenerator:
         ep_idx = (episode_number or 1) % len(fallbacks)
         return fallbacks[ep_idx]
 
+    def select_template(
+        self,
+        events: Optional[List[Any]] = None,
+        episode_number: Optional[int] = None,
+        template_dirs: Optional[List[Path]] = None,
+    ) -> Optional[Path]:
+        """Selects a non-repeating 16:9 cover template based on event theme and episode index."""
+        dirs = template_dirs or [
+            Path("data/thumbnails/templates"),
+            Path("assets/thumbnails/templates"),
+            Path(__file__).resolve().parent.parent.parent / "data" / "thumbnails" / "templates",
+        ]
+        event_text = " ".join([getattr(ev, "description", "") for ev in (events or [])]).lower()
+        ep_idx = max(0, (episode_number or 1) - 1)
+
+        scenario_pools = [
+            (["championship", "title", "belt"], ["championship_template.jpg", "ring_gold_rush.jpg", "title_spotlight.jpg", "ppv_stadium.jpg"]),
+            (["cage", "steel"], ["cage_template.jpg", "ring_steel_cyan.jpg", "underground_ring.jpg"]),
+            (["chair", "table", "ladder", "hardcore", "weapon"], ["hardcore_template.jpg", "ring_crimson_ppv.jpg", "ringside_brawl.jpg", "underground_ring.jpg"]),
+            (["backstage", "locker", "brawl", "ambush"], ["backstage_template.jpg", "ringside_brawl.jpg", "underground_ring.jpg"]),
+            (["entrance", "promo", "career", "contract"], ["arena_template.jpg", "lucha_main_event.jpg", "ppv_stadium.jpg", "title_spotlight.jpg"]),
+        ]
+
+        for tdir in dirs:
+            if not tdir.exists():
+                continue
+
+            all_templates = sorted(p for p in tdir.glob("*.jpg") if p.is_file())
+            if not all_templates:
+                continue
+
+            # Keep ring_template.jpg at index 0 so Episode #1 always anchors on reference ring cover
+            ring_first = tdir / "ring_template.jpg"
+            if ring_first in all_templates:
+                all_templates = [ring_first] + [p for p in all_templates if p != ring_first]
+
+            matched_pool = []
+            for keywords, candidates in scenario_pools:
+                if any(k in event_text for k in keywords):
+                    matched_pool = [tdir / name for name in candidates if (tdir / name).exists()]
+                    break
+
+            if matched_pool:
+                return matched_pool[ep_idx % len(matched_pool)]
+
+            return all_templates[ep_idx % len(all_templates)]
+
+        return None
+
     def generate_thumbnail(
         self,
         video_path: Path,
@@ -324,39 +373,9 @@ class ThumbnailGenerator:
                     shutil.copy2(curated_file, output_path)
                     return output_path
 
-        # 3. Check for curated thematic scenario template background
+        # 3. Check for curated thematic scenario template background & rotate across covers
         template_applied = False
-        template_dirs = [
-            Path("data/thumbnails/templates"),
-            Path("assets/thumbnails/templates"),
-            Path(__file__).resolve().parent.parent.parent / "data" / "thumbnails" / "templates",
-        ]
-        chosen_template = None
-        event_text = " ".join([getattr(ev, "description", "") for ev in (events or [])]).lower()
-        
-        for tdir in template_dirs:
-            if not tdir.exists():
-                continue
-            cand = None
-            if any(k in event_text for k in ["championship", "title", "belt"]):
-                cand = tdir / "championship_template.jpg"
-            elif any(k in event_text for k in ["cage", "steel"]):
-                cand = tdir / "cage_template.jpg"
-            elif any(k in event_text for k in ["chair", "table", "ladder", "hardcore", "weapon"]):
-                cand = tdir / "hardcore_template.jpg"
-            elif any(k in event_text for k in ["backstage", "locker", "brawl", "ambush"]):
-                cand = tdir / "backstage_template.jpg"
-            elif any(k in event_text for k in ["entrance", "promo", "career", "contract"]):
-                cand = tdir / "arena_template.jpg"
-
-            if cand and cand.exists():
-                chosen_template = cand
-                break
-
-            default_ring = tdir / "ring_template.jpg"
-            if default_ring.exists():
-                chosen_template = default_ring
-                break
+        chosen_template = self.select_template(events=events, episode_number=episode_number)
 
         if chosen_template and chosen_template.exists():
             logger.info(f"Applying thematic scenario background template: {chosen_template.name}")

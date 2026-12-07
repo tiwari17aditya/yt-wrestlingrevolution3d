@@ -31,6 +31,15 @@ class ShortsGenerator:
     ZOOM_GAMEPLAY_Y: int = 470
     ZOOM_GAMEPLAY_HEIGHT: int = 640  # Mild ~12% center zoom keeping HUD & survivor sharper on phone
 
+    SHORT_THEMES: Tuple[Dict[str, Tuple[int, ...]], ...] = (
+        {"name": "crimson", "bg": (10, 12, 16), "accent": (220, 38, 38), "highlight": (255, 214, 0), "badge": (185, 28, 28)},
+        {"name": "championship_gold", "bg": (14, 10, 6), "accent": (217, 119, 6), "highlight": (253, 224, 71), "badge": (161, 98, 7)},
+        {"name": "steel_cyan", "bg": (6, 14, 24), "accent": (14, 165, 233), "highlight": (186, 230, 253), "badge": (3, 105, 161)},
+        {"name": "neon_emerald", "bg": (6, 18, 12), "accent": (16, 185, 129), "highlight": (250, 204, 21), "badge": (4, 120, 87)},
+        {"name": "royal_violet", "bg": (14, 6, 24), "accent": (147, 51, 234), "highlight": (244, 114, 182), "badge": (107, 33, 168)},
+        {"name": "flame_orange", "bg": (18, 8, 6), "accent": (234, 88, 12), "highlight": (254, 240, 138), "badge": (194, 65, 12)},
+    )
+
     def __init__(
         self,
         output_dir: Path = Path("data/shorts"),
@@ -82,12 +91,22 @@ class ShortsGenerator:
         episode_number: Optional[int] = None,
         urgency_badge: Optional[str] = None,
         crop_mode: str = "fit",
+        theme_index: Optional[int] = None,
     ) -> Path:
         """Creates a 1080x1920 transparent PNG overlay respecting Mobile & Tablet YouTube Shorts Safe Zones."""
         W, H = self.CANVAS_WIDTH, self.CANVAS_HEIGHT
         is_zoom = (crop_mode or "fit").lower().strip() == "zoom"
         gameplay_y = self.ZOOM_GAMEPLAY_Y if is_zoom else self.GAMEPLAY_Y
         gameplay_h = self.ZOOM_GAMEPLAY_HEIGHT if is_zoom else self.GAMEPLAY_HEIGHT
+
+        if theme_index is None:
+            seed_str = f"{episode_number or 0}:{top_title}:{subtitle}:{urgency_badge or ''}"
+            theme_index = sum(ord(ch) for ch in seed_str)
+        theme = self.SHORT_THEMES[theme_index % len(self.SHORT_THEMES)]
+        bg_r, bg_g, bg_b = theme["bg"]
+        acc_r, acc_g, acc_b = theme["accent"]
+        hi_r, hi_g, hi_b = theme["highlight"]
+        bd_r, bd_g, bd_b = theme["badge"]
 
         img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         draw = ImageDraw.Draw(img)
@@ -96,7 +115,7 @@ class ShortsGenerator:
         for y in range(gameplay_y):
             progress = y / float(gameplay_y)
             alpha = int(235 - 75 * (progress ** 1.5))
-            draw.line([(0, y), (W, y)], fill=(10, 12, 16, alpha))
+            draw.line([(0, y), (W, y)], fill=(bg_r, bg_g, bg_b, alpha))
 
         # Bottom backdrop gradient (gameplay bottom to 1920):
         # Enhances readability of burned-in captions (y=1100..1180), CTA pill (y=1186..1250),
@@ -106,13 +125,13 @@ class ShortsGenerator:
         for y in range(footer_top, H):
             dist = (y - footer_top) / float(footer_span)
             alpha = int(130 + 115 * (dist ** 0.85))
-            draw.line([(0, y), (W, y)], fill=(10, 12, 16, alpha))
+            draw.line([(0, y), (W, y)], fill=(bg_r, bg_g, bg_b, alpha))
 
         # Accent border lines framing the centered gameplay box
         border_y_top = gameplay_y - 2
         border_y_bottom = footer_top
-        draw.rectangle([0, border_y_top - 2, W, border_y_top + 1], fill=(220, 38, 38, 255))
-        draw.rectangle([0, border_y_bottom, W, border_y_bottom + 3], fill=(220, 38, 38, 255))
+        draw.rectangle([0, border_y_top - 2, W, border_y_top + 1], fill=(acc_r, acc_g, acc_b, 255))
+        draw.rectangle([0, border_y_bottom, W, border_y_bottom + 3], fill=(acc_r, acc_g, acc_b, 255))
 
         # ------------------------------------------------------------------
         # UPPER SAFE ZONE (y = SAFE_TOP_Y [210] to gameplay_y)
@@ -129,12 +148,12 @@ class ShortsGenerator:
         draw.rounded_rectangle(
             [ux, uy, ux + uw, uy + uh],
             radius=10,
-            fill=(220, 38, 38, 245),
-            outline=(255, 214, 0, 245),
+            fill=(acc_r, acc_g, acc_b, 245),
+            outline=(hi_r, hi_g, hi_b, 245),
             width=3,
         )
         cx, cy = ux + 26, uy + uh // 2
-        draw.polygon([(cx, cy - 9), (cx + 9, cy), (cx, cy + 9), (cx - 9, cy)], fill=(255, 214, 0, 255))
+        draw.polygon([(cx, cy - 9), (cx + 9, cy), (cx, cy + 9), (cx - 9, cy)], fill=(hi_r, hi_g, hi_b, 255))
         draw.text(
             (ux + 46 - bbox_u[0], uy + (uh - uh_text) // 2 - bbox_u[1]),
             u_badge,
@@ -148,11 +167,11 @@ class ShortsGenerator:
         draw.text(((W - w_brand) // 2 + 3, brand_y + 3), brand_text, fill=(0, 0, 0, 240), font=font_brand)
         draw.text(((W - w_brand) // 2, brand_y), brand_text, fill=(255, 255, 255, 255), font=font_brand)
 
-        # 3. Render Subtitle / Hook Text (high-contrast neon yellow)
+        # 3. Render Subtitle / Hook Text (high-contrast highlight)
         font_sub, sub_text, w_sub, _ = self._fit_font_and_text(draw, subtitle, 36, max_width=940)
         sub_y = brand_y + 60
         draw.text(((W - w_sub) // 2 + 2, sub_y + 2), sub_text, fill=(0, 0, 0, 225), font=font_sub)
-        draw.text(((W - w_sub) // 2, sub_y), sub_text, fill=(255, 214, 0, 255), font=font_sub)
+        draw.text(((W - w_sub) // 2, sub_y), sub_text, fill=(hi_r, hi_g, hi_b, 255), font=font_sub)
 
         # 4. Render Episode Badge cleanly above gameplay border
         if episode_number:
@@ -168,7 +187,7 @@ class ShortsGenerator:
             draw.rounded_rectangle(
                 [bx, by, bx + bw, by + bh],
                 radius=8,
-                fill=(185, 28, 28, 235),
+                fill=(bd_r, bd_g, bd_b, 235),
                 outline=(255, 255, 255, 220),
                 width=2,
             )
@@ -196,7 +215,7 @@ class ShortsGenerator:
         draw.rounded_rectangle(
             [btn_x, btn_y, btn_x + btn_w, btn_y + btn_h],
             radius=14,
-            fill=(220, 38, 38, 245),
+            fill=(acc_r, acc_g, acc_b, 245),
             outline=(255, 255, 255, 240),
             width=3,
         )
@@ -223,7 +242,7 @@ class ShortsGenerator:
         hint_x = min((W - total_hint_w) // 2, self.SAFE_RIGHT_X - total_hint_w)
         hint_y = btn_y + btn_h + 16  # fit: 1262..1294, zoom: 1278..1310 (< 1340)
         dot_cy = hint_y + bbox_h[1] + h_hint // 2
-        draw.ellipse([hint_x, dot_cy - 7, hint_x + 14, dot_cy + 7], fill=(239, 68, 68, 255))
+        draw.ellipse([hint_x, dot_cy - 7, hint_x + 14, dot_cy + 7], fill=(acc_r, acc_g, acc_b, 255))
         draw.text((hint_x + dot_gap - bbox_h[0], hint_y), hint_text, fill=(229, 231, 235, 245), font=font_hint)
 
         output_png_path.parent.mkdir(parents=True, exist_ok=True)
