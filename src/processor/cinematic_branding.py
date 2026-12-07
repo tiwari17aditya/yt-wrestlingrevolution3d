@@ -158,12 +158,15 @@ def draw_complementary_hook_badge(
     clean_badge = " ".join(words[:3]).upper()
 
     x0, y0 = pos
-    font_badge = _load_font(["impact.ttf", "arialbd.ttf", "DejaVuSans-Bold.ttf"], 58)
+    font_badge = _load_font(["impact.ttf", "arialbd.ttf", "DejaVuSans-Bold.ttf"], 42)
     tbox = draw.textbbox((0, 0), clean_badge, font=font_badge)
     tw, th = tbox[2] - tbox[0], tbox[3] - tbox[1]
 
-    pad_x, pad_y = 26, 16
-    rect = [x0, y0, x0 + tw + pad_x * 2, y0 + th + pad_y * 2]
+    pad_x, pad_y = 20, 12
+    rect_w = tw + pad_x * 2
+    if x0 + rect_w > 1252:
+        x0 = max(28, 1252 - rect_w)
+    rect = [x0, y0, x0 + rect_w, y0 + th + pad_y * 2]
 
     # Draw dark backing plate with vibrant gold border
     draw.rounded_rectangle(
@@ -333,17 +336,18 @@ def apply_cinematic_grunge_branding(
                 badge_h=int(h * 0.18),
             )
 
-        # Draw WRESTLING REVOLUTION 3D Ring Apron Logo along bottom band
+        # Draw WRESTLING REVOLUTION 3D Ring Apron Logo along bottom band (only when base art lacks logo)
         if include_logo:
             logo_pos = (int(w * 0.03), int(h * 0.77))
             draw_wrestling_revolution_logo(draw=draw, top_left=logo_pos, scale=0.95)
 
-        # Draw 2-3 Word Complementary Hook Badge cleanly on bottom-right apron / top-left
+        # Draw 2-3 Word Complementary Hook Badge cleanly tucked under top-right episode splatter (LDoE pattern)
         if hook_badge_text:
+            hook_pos = (int(w * 0.77), int(h * 0.30)) if label else (int(w * 0.05), int(h * 0.76))
             draw_complementary_hook_badge(
                 draw=draw,
                 badge_text=hook_badge_text,
-                pos=(int(w * 0.67), int(h * 0.78)),
+                pos=hook_pos,
             )
 
         result = Image.alpha_composite(img, overlay).convert("RGB")

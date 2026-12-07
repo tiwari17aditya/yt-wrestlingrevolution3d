@@ -337,36 +337,26 @@ class ThumbnailGenerator:
         for tdir in template_dirs:
             if not tdir.exists():
                 continue
+            cand = None
             if any(k in event_text for k in ["championship", "title", "belt"]):
                 cand = tdir / "championship_template.jpg"
-                if cand.exists():
-                    chosen_template = cand
-                    break
             elif any(k in event_text for k in ["cage", "steel"]):
                 cand = tdir / "cage_template.jpg"
-                if cand.exists():
-                    chosen_template = cand
-                    break
             elif any(k in event_text for k in ["chair", "table", "ladder", "hardcore", "weapon"]):
                 cand = tdir / "hardcore_template.jpg"
-                if cand.exists():
-                    chosen_template = cand
-                    break
             elif any(k in event_text for k in ["backstage", "locker", "brawl", "ambush"]):
                 cand = tdir / "backstage_template.jpg"
-                if cand.exists():
-                    chosen_template = cand
-                    break
             elif any(k in event_text for k in ["entrance", "promo", "career", "contract"]):
                 cand = tdir / "arena_template.jpg"
-                if cand.exists():
-                    chosen_template = cand
-                    break
-            else:
-                cand = tdir / "ring_template.jpg"
-                if cand.exists():
-                    chosen_template = cand
-                    break
+
+            if cand and cand.exists():
+                chosen_template = cand
+                break
+
+            default_ring = tdir / "ring_template.jpg"
+            if default_ring.exists():
+                chosen_template = default_ring
+                break
 
         if chosen_template and chosen_template.exists():
             logger.info(f"Applying thematic scenario background template: {chosen_template.name}")
@@ -391,14 +381,16 @@ class ThumbnailGenerator:
                     episode_number=episode_number,
                     badge_text=label,
                     output_path=output_path,
+                    include_logo=not template_applied,
                     hook_badge_text=hook_text,
                 )
                 logger.info(f"Applied cinematic grunge branding to {output_path.name}")
                 if episode_number is not None:
                     archive_path = Path("data/thumbnails") / f"episode_{episode_number:02d}.jpg"
                     archive_path.parent.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(output_path, archive_path)
-                    logger.info(f"Archived episode thumbnail to {archive_path}")
+                    if output_path.resolve() != archive_path.resolve():
+                        shutil.copy2(output_path, archive_path)
+                        logger.info(f"Archived episode thumbnail to {archive_path}")
                 return output_path
             except Exception as ge:
                 logger.warning(f"Could not apply grunge branding, falling back to studio badge: {ge}")
@@ -413,8 +405,9 @@ class ThumbnailGenerator:
         if episode_number is not None:
             archive_path = Path("data/thumbnails") / f"episode_{episode_number:02d}.jpg"
             archive_path.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(output_path, archive_path)
-            logger.info(f"Archived episode thumbnail to {archive_path}")
+            if output_path.resolve() != archive_path.resolve():
+                shutil.copy2(output_path, archive_path)
+                logger.info(f"Archived episode thumbnail to {archive_path}")
 
         logger.info(f"Custom 16:9 YouTube thumbnail generated successfully at: {output_path}")
         return output_path

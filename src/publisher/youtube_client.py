@@ -331,6 +331,24 @@ class YouTubeClient(BasePublisher):
             create_resp = youtube.playlists().insert(part="snippet,status", body=create_body).execute()
             playlist_id = create_resp.get("id")
             logger.info(f"Created dedicated YouTube playlist: '{title}' (ID: {playlist_id})")
+
+            # Upload CC0 custom playlist hero thumbnail if local cover asset is available
+            cover_path = Path(
+                "assets/thumbnails/playlist_shorts_cover.jpg"
+                if is_shorts
+                else "assets/thumbnails/playlist_series_cover.jpg"
+            )
+            if playlist_id and cover_path.exists() and hasattr(youtube, "playlistImages"):
+                try:
+                    youtube.playlistImages().insert(
+                        part="snippet",
+                        body={"snippet": {"playlistId": playlist_id, "type": "hero"}},
+                        media_body=MediaFileUpload(str(cover_path), mimetype="image/jpeg", resumable=False),
+                    ).execute()
+                    logger.info(f"Applied custom playlist hero cover: {cover_path.name}")
+                except Exception as pe:
+                    logger.debug(f"Could not set playlist thumbnail for {playlist_id}: {pe}")
+
             return playlist_id
 
         except Exception as e:
