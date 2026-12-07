@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-07
+
+### Added & Improved
+- **15 Numbered Non-Copyrighted Cover Templates & Random Runtime Selection (`data/thumbnails/templates/`, `src/processor/thumbnail_generator.py`)**:
+  - Generated 15 non-copyrighted `1280x720` JPEG cover templates (`01_ring_classic.jpg` through `15_ppv_stadium.jpg`) blending stylized ring variants, CC0 arena/gym/ring photography, and procedural lighting, indexed in `data/thumbnails/templates/covers_manifest.json` for straightforward management.
+  - Updated `ThumbnailGenerator.select_template()` to randomly pick from the numbered cover pool at runtime before applying the top-right episode splatter `#N` badge and complementary 2–3 word hook pill.
+- **Shorts Visual Theme Variety (`src/processor/shorts_generator.py`)**:
+  - Added 6 high-contrast visual overlay themes (`SHORT_THEMES`: crimson, championship gold, steel cyan, neon emerald, royal violet, flame orange) in `ShortsGenerator.create_shorts_overlay()`.
+- **Dedicated Playlist Hero Covers & Gmail Organization (`src/publisher/youtube_client.py`, `scripts/setup_gmail_rules.py`, `config/gmail_filters.xml`)**:
+  - Added CC0-backed playlist cover assets (`assets/thumbnails/playlist_series_cover.jpg`, `assets/thumbnails/playlist_shorts_cover.jpg`) with automatic YouTube `playlistImages().insert(type="hero")` assignment and Pulse Vector-style `Wrestling Revolution/*` Gmail label routing rules.
+
 ## [1.1.0] - 2026-12-07
 
 ### Changed & Improved

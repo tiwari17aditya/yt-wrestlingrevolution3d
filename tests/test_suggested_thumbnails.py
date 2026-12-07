@@ -79,28 +79,33 @@ def test_badge_never_duplicates_verbose_title():
     assert badge == "TITLE MATCH!"
 
 
-def test_cover_templates_collection_and_rotation():
+def test_cover_templates_collection_and_random_selection():
+    import json
+
     tdir = Path("data/thumbnails/templates")
     templates = sorted(tdir.glob("*.jpg"))
     assert len(templates) == 15, f"Expected 15 cover templates, found {len(templates)}"
 
-    for tpl in templates:
+    # Every template carries a zero-padded 01..15 management prefix and 1280x720 dimensions
+    for idx, tpl in enumerate(templates, start=1):
+        assert tpl.name.startswith(f"{idx:02d}_"), f"Cover {tpl.name} missing management index {idx:02d}_"
         with Image.open(tpl) as im:
             assert im.size == (1280, 720), f"Template {tpl.name} has unexpected size {im.size}"
 
-    tg = ThumbnailGenerator()
-    # Default rotation visits all 15 unique covers cleanly across episodes 1..15
-    default_picks = [tg.select_template(events=[], episode_number=ep) for ep in range(1, 16)]
-    assert all(p is not None for p in default_picks)
-    assert default_picks[0].name == "ring_template.jpg"
-    assert len({p.name for p in default_picks}) == 15
+    manifest_path = tdir / "covers_manifest.json"
+    assert manifest_path.exists()
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assert manifest["total_covers"] == 15
+    assert [c["filename"] for c in manifest["covers"]] == [t.name for t in templates]
 
-    # Scenario-matched consecutive episodes also rotate without repeats
-    champ_picks = [
-        tg.select_template(events=[DummyEvent("Championship Title Defense")], episode_number=ep)
-        for ep in range(1, 5)
-    ]
-    assert len({p.name for p in champ_picks}) == 4
+    tg = ThumbnailGenerator()
+    # Runtime random draws pick valid covers across the numbered catalog
+    picks = {tg.select_template(events=[DummyEvent("Match")], episode_number=i).name for i in range(1, 61)}
+    assert len(picks) >= 10
+    assert picks.issubset({t.name for t in templates})
+
+    # Seeded draw is reproducible for automated debugging
+    assert tg.select_template(seed=123).name == tg.select_template(seed=123).name
 
 
 def test_shorts_overlay_multi_theme_variety(tmp_path):

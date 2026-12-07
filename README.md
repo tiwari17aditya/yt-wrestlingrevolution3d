@@ -14,7 +14,7 @@ The pipeline automates the end-to-end publishing journey:
 7. **FFmpeg Video Composite**: Renders high-definition `1080p` 60fps YouTube-optimized MP4 output with non-intrusive Like/Subscribe toast overlays (`<Title>_Processed_<DDMMYYYY>.mp4`).
 8. **Automated Companion YouTube Shorts**: Extracts highlight gameplay moments into 9:16 vertical `1080x1920` mobile Shorts with blurred stadium backdrops, Frame-1 action cuts, urgency banners, and callout badges, assigned to `Wrestling Revolution — Shorts`.
 9. **AI Metadata & Mobile Title Optimization**: Crafts front-loaded YouTube titles under 55 characters with anti-repetition guards, dynamic chapter timestamps, multi-language metadata localizations, and copyright/trademark-safe pro-wrestling hashtags.
-10. **YouTube Publishing & `WRESTLING REVOLUTION 3D` Thumbnails**: Crops center ring action cleanly (removing mobile touch buttons & HP bars) and applies ring-apron banner branding with raised crimson fist emblem, distressed stencil logo, extruded metallic `3D` block, paint-splatter `#EP` badge, and 2–3 word hook pill inspired by `sample-thumbnail.jpeg`.
+10. **YouTube Publishing, 15 Numbered Cover Templates & Playlists**: Randomly selects a cover at runtime from the 15 numbered `1280x720` templates (`01_ring_classic.jpg`–`15_ppv_stadium.jpg`, indexed in `data/thumbnails/templates/covers_manifest.json`), stamps the paint-splatter `#EP` badge and 2–3 word hook pill at top-right, and assigns custom hero artwork to both dedicated playlists.
 11. **Notifications & Periodic Reporting**: Delivers Gmail API alerts upon completion/failure, plus automated weekly and monthly reports.
 
 ---

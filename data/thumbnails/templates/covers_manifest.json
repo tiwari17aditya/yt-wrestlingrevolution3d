@@ -1,0 +1,155 @@
+{
+  "total_covers": 15,
+  "covers": [
+    {
+      "number": 1,
+      "id": "01",
+      "filename": "01_ring_classic.jpg",
+      "title": "Classic Crimson Ring",
+      "description": "Reference crimson arena spotlight ring",
+      "resolution": "1280x720",
+      "size_bytes": 233141,
+      "license": "CC0 / Original Reference & Procedural Art"
+    },
+    {
+      "number": 2,
+      "id": "02",
+      "filename": "02_ring_crimson_ppv.jpg",
+      "title": "Crimson PPV Ring",
+      "description": "Deep crimson-gold pay-per-view spotlight ring",
+      "resolution": "1280x720",
+      "size_bytes": 277209,
+      "license": "CC0 / Original Reference & Procedural Art"
+    },
+    {
+      "number": 3,
+      "id": "03",
+      "filename": "03_ring_steel_cyan.jpg",
+      "title": "Steel Cyan Arena",
+      "description": "Cool electric-blue ropes & turnbuckle arena",
+      "resolution": "1280x720",
+      "size_bytes": 286756,
+      "license": "CC0 / Original Reference & Procedural Art"
+    },
+    {
+      "number": 4,
+      "id": "04",
+      "filename": "04_ring_gold_rush.jpg",
+      "title": "Gold Rush Championship",
+      "description": "Warm gold & bronze championship spotlight ring",
+      "resolution": "1280x720",
+      "size_bytes": 295822,
+      "license": "CC0 / Original Reference & Procedural Art"
+    },
+    {
+      "number": 5,
+      "id": "05",
+      "filename": "05_ring_emerald_royale.jpg",
+      "title": "Emerald Royale Ring",
+      "description": "High-energy neon emerald & obsidian arena",
+      "resolution": "1280x720",
+      "size_bytes": 271452,
+      "license": "CC0 / Original Reference & Procedural Art"
+    },
+    {
+      "number": 6,
+      "id": "06",
+      "filename": "06_championship_spotlight.jpg",
+      "title": "Championship Spotlight",
+      "description": "Volumetric gold spotlights & ember dust",
+      "resolution": "1280x720",
+      "size_bytes": 263494,
+      "license": "CC0 / Original Reference & Procedural Art"
+    },
+    {
+      "number": 7,
+      "id": "07",
+      "filename": "07_steel_cage.jpg",
+      "title": "Steel Cage Showdown",
+      "description": "Floodlit ring ropes behind 3D steel cage mesh",
+      "resolution": "1280x720",
+      "size_bytes": 360621,
+      "license": "CC0 / Original Reference & Procedural Art"
+    },
+    {
+      "number": 8,
+      "id": "08",
+      "filename": "08_hardcore_inferno.jpg",
+      "title": "Hardcore Inferno",
+      "description": "Fiery orange-crimson ringside brawl & embers",
+      "resolution": "1280x720",
+      "size_bytes": 316435,
+      "license": "CC0 / Original Reference & Procedural Art"
+    },
+    {
+      "number": 9,
+      "id": "09",
+      "filename": "09_backstage_locker.jpg",
+      "title": "Backstage Locker Room",
+      "description": "Moody amber-lit locker corridor #29-#49",
+      "resolution": "1280x720",
+      "size_bytes": 380152,
+      "license": "CC0 / Original Reference & Procedural Art"
+    },
+    {
+      "number": 10,
+      "id": "10",
+      "filename": "10_arena_searchlights.jpg",
+      "title": "Arena Searchlights",
+      "description": "Electric violet-magenta stadium light beams",
+      "resolution": "1280x720",
+      "size_bytes": 234332,
+      "license": "CC0 / Original Reference & Procedural Art"
+    },
+    {
+      "number": 11,
+      "id": "11",
+      "filename": "11_lucha_main_event.jpg",
+      "title": "Lucha Main Event",
+      "description": "Crimson-gold masked wrestler ropes silhouette",
+      "resolution": "1280x720",
+      "size_bytes": 198566,
+      "license": "CC0 / Original Reference & Procedural Art"
+    },
+    {
+      "number": 12,
+      "id": "12",
+      "filename": "12_underground_ring.jpg",
+      "title": "Underground Ring",
+      "description": "Gritty crimson-noir turnbuckle & crowd brawl",
+      "resolution": "1280x720",
+      "size_bytes": 319456,
+      "license": "CC0 / Original Reference & Procedural Art"
+    },
+    {
+      "number": 13,
+      "id": "13",
+      "filename": "13_ringside_brawl.jpg",
+      "title": "Ringside Brawl",
+      "description": "Blood-red arena seating & spotlight haze",
+      "resolution": "1280x720",
+      "size_bytes": 171990,
+      "license": "CC0 / Original Reference & Procedural Art"
+    },
+    {
+      "number": 14,
+      "id": "14",
+      "filename": "14_title_challenger.jpg",
+      "title": "Title Challenger",
+      "description": "Cold steel-blue masked challenger ropes silhouette",
+      "resolution": "1280x720",
+      "size_bytes": 208508,
+      "license": "CC0 / Original Reference & Procedural Art"
+    },
+    {
+      "number": 15,
+      "id": "15",
+      "filename": "15_ppv_stadium.jpg",
+      "title": "PPV Stadium Rig",
+      "description": "Nighttime overhead lighting truss & golden embers",
+      "resolution": "1280x720",
+      "size_bytes": 285469,
+      "license": "CC0 / Original Reference & Procedural Art"
+    }
+  ]
+}
