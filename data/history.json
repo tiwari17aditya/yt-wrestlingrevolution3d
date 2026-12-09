@@ -73,5 +73,80 @@
       },
       "md5_checksum": "aee47ef249b1ada1ba7656f2b939950f"
     }
+  },
+  {
+    "job_id": "job_20261209_012715",
+    "timestamp": "2026-12-09T01:27:15.149132+00:00",
+    "input_filename": "ScreenRecording_12-07-2026 17-47-08_1.mp4",
+    "output_filename": "ScreenRecording_12-07-2026_17-47-08_1_Processed_09122026.mp4",
+    "status": "SUCCESS",
+    "video_id": "0UwfSb62v6U",
+    "youtube_url": "https://youtu.be/0UwfSb62v6U",
+    "details": {
+      "video_id": "0UwfSb62v6U",
+      "youtube_url": "https://youtu.be/0UwfSb62v6U",
+      "scheduled_publish_time_utc": "2026-12-09T09:30:00Z",
+      "scheduled_publish_time_ist": "09 Dec 2026, 03:00 PM IST",
+      "privacy_status": "private",
+      "video_output": "output/ScreenRecording_12-07-2026_17-47-08_1_Processed_09122026.mp4",
+      "metadata_output": "output/ScreenRecording_12-07-2026_17-47-08_1_Processed_09122026_metadata.json",
+      "thumbnail_output": "output/ScreenRecording_12-07-2026_17-47-08_1_Processed_09122026_thumbnail.jpg",
+      "title_candidates": {
+        "action_hook": "Squared Circle Ring Showdown! | WR #2",
+        "curiosity": "Can We Win Squared Circle Ring Showdown? | WR #2",
+        "walkthrough": "Week 2: Squared Circle Ring Showdown | WR #2",
+        "search_guide": "How to Win Championship Gold | WR #2"
+      },
+      "duration_seconds": 744.446667,
+      "soundtrack_tracks": [],
+      "subtitles_burned": true,
+      "privacy_scanned": true,
+      "privacy_redacted": false,
+      "privacy_redactions_count": 0,
+      "ads_removed_count": 0,
+      "ads_removed": [],
+      "companion_short": {
+        "path": "data/shorts/short_ep2_ScreenRecording_12-07-2026_17-47-08_1_Processed_09122026.mp4",
+        "youtube_url": "https://youtu.be/AHOtqXyUGEM",
+        "video_id": "AHOtqXyUGEM",
+        "viral_moment": {
+          "start_time": 165.4,
+          "duration": 35.0,
+          "headline": "NEW CHAMPION?!",
+          "subtitle": "WORLD TITLE ON THE LINE",
+          "hook_type": "rare_loot",
+          "urgency_badge": "\ud83d\udd25 CHAMPIONSHIP CLASH! \ud83d\udd25"
+        },
+        "all_shorts": [
+          {
+            "path": "data/shorts/short_ep2_ScreenRecording_12-07-2026_17-47-08_1_Processed_09122026.mp4",
+            "youtube_url": "https://youtu.be/AHOtqXyUGEM",
+            "video_id": "AHOtqXyUGEM",
+            "viral_moment": {
+              "start_time": 165.4,
+              "duration": 35.0,
+              "headline": "NEW CHAMPION?!",
+              "subtitle": "WORLD TITLE ON THE LINE",
+              "hook_type": "rare_loot",
+              "urgency_badge": "\ud83d\udd25 CHAMPIONSHIP CLASH! \ud83d\udd25"
+            }
+          },
+          {
+            "path": "data/shorts/short_ep2_clip2_ScreenRecording_12-07-2026_17-47-08_1_Processed_09122026.mp4",
+            "youtube_url": "https://youtu.be/VWoc4BdEAEg",
+            "video_id": "VWoc4BdEAEg",
+            "viral_moment": {
+              "start_time": 413.6,
+              "duration": 35.0,
+              "headline": "STEEL CAGE WAR!",
+              "subtitle": "TOP ROPE TABLE SMASH",
+              "hook_type": "rare_loot",
+              "urgency_badge": "\ud83d\udd25 INSANE HARDCORE SPOT! \ud83d\udd25"
+            }
+          }
+        ]
+      },
+      "md5_checksum": "7b5b44965ff28ca5f89af1026bc96b5c"
+    }
   }
 ]

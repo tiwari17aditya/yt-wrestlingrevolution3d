@@ -1,6 +1,6 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 2,
+  "current_episode": 3,
   "completed_episodes": [
     {
       "episode": 1,
@@ -8,6 +8,13 @@
       "video_id": "l7sprZ1shuo",
       "youtube_url": "https://youtu.be/l7sprZ1shuo",
       "job_id": "l7sprZ1shuo"
+    },
+    {
+      "episode": 2,
+      "title": "Squared Circle Ring Showdown! | WR #2",
+      "video_id": "0UwfSb62v6U",
+      "youtube_url": "https://youtu.be/0UwfSb62v6U",
+      "job_id": "0UwfSb62v6U"
     }
   ]
 }
