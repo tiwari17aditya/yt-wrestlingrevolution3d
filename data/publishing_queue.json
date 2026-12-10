@@ -75,7 +75,40 @@
       "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/VWoc4BdEAEg",
       "enqueued_at_utc": "2026-12-09T01:27:13Z"
+    },
+    {
+      "episode_number": 3,
+      "video_id": "pEbUcGk0vLw",
+      "title": "Main Event Matchup! | WR #3",
+      "scheduled_publish_time_utc": "2026-12-11T09:30:00Z",
+      "scheduled_publish_time_ist": "11 Dec 2026, 03:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/pEbUcGk0vLw",
+      "enqueued_at_utc": "2026-12-10T20:33:23Z"
+    },
+    {
+      "episode_number": 3,
+      "video_id": "M0hxtzfEi9A",
+      "title": "NEW CHAMPION?! - Ep #3 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2026-12-11T17:30:00Z",
+      "scheduled_publish_time_ist": "11 Dec 2026, 11:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/M0hxtzfEi9A",
+      "enqueued_at_utc": "2026-12-10T20:34:33Z"
+    },
+    {
+      "episode_number": 3,
+      "video_id": "xnCn4bq69Wo",
+      "title": "STEEL CAGE WAR! - Ep #3 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2026-12-12T03:30:00Z",
+      "scheduled_publish_time_ist": "12 Dec 2026, 09:00 AM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/xnCn4bq69Wo",
+      "enqueued_at_utc": "2026-12-10T20:34:37Z"
     }
   ],
-  "last_updated_utc": "2026-12-10T04:26:55Z"
+  "last_updated_utc": "2026-12-10T20:34:37Z"
 }

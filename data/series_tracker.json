@@ -1,6 +1,6 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 3,
+  "current_episode": 4,
   "completed_episodes": [
     {
       "episode": 1,
@@ -15,6 +15,13 @@
       "video_id": "0UwfSb62v6U",
       "youtube_url": "https://youtu.be/0UwfSb62v6U",
       "job_id": "0UwfSb62v6U"
+    },
+    {
+      "episode": 3,
+      "title": "Main Event Matchup! | WR #3",
+      "video_id": "pEbUcGk0vLw",
+      "youtube_url": "https://youtu.be/pEbUcGk0vLw",
+      "job_id": "pEbUcGk0vLw"
     }
   ]
 }
