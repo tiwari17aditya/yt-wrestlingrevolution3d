@@ -82,8 +82,8 @@
       "title": "Main Event Matchup! | WR #3",
       "scheduled_publish_time_utc": "2026-12-11T09:30:00Z",
       "scheduled_publish_time_ist": "11 Dec 2026, 03:00 PM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/pEbUcGk0vLw",
       "enqueued_at_utc": "2026-12-10T20:33:23Z"
     },
@@ -108,7 +108,40 @@
       "status": "SCHEDULED",
       "youtube_url": "https://youtu.be/xnCn4bq69Wo",
       "enqueued_at_utc": "2026-12-10T20:34:37Z"
+    },
+    {
+      "episode_number": 4,
+      "video_id": "mS3W-UFozac",
+      "title": "Championship Title Match! | WR #4",
+      "scheduled_publish_time_utc": "2026-12-12T05:30:00Z",
+      "scheduled_publish_time_ist": "12 Dec 2026, 11:00 AM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/mS3W-UFozac",
+      "enqueued_at_utc": "2026-12-11T11:08:00Z"
+    },
+    {
+      "episode_number": 4,
+      "video_id": "WR1BC-On0us",
+      "title": "NEW CHAMPION?! - Ep #4 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2026-12-12T13:30:00Z",
+      "scheduled_publish_time_ist": "12 Dec 2026, 07:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/WR1BC-On0us",
+      "enqueued_at_utc": "2026-12-11T11:09:14Z"
+    },
+    {
+      "episode_number": 4,
+      "video_id": "-hoUGyZGLbs",
+      "title": "STEEL CAGE WAR! - Ep #4 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2026-12-12T23:30:00Z",
+      "scheduled_publish_time_ist": "13 Dec 2026, 05:00 AM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/-hoUGyZGLbs",
+      "enqueued_at_utc": "2026-12-11T11:09:18Z"
     }
   ],
-  "last_updated_utc": "2026-12-10T20:34:37Z"
+  "last_updated_utc": "2026-12-11T11:09:18Z"
 }
