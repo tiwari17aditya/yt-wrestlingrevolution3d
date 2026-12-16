@@ -1,6 +1,6 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 5,
+  "current_episode": 6,
   "completed_episodes": [
     {
       "episode": 1,
@@ -29,6 +29,13 @@
       "video_id": "mS3W-UFozac",
       "youtube_url": "https://youtu.be/mS3W-UFozac",
       "job_id": "mS3W-UFozac"
+    },
+    {
+      "episode": 5,
+      "title": "How to Win Championship Gold | WR #5",
+      "video_id": "od3tyu7GkWU",
+      "youtube_url": "https://youtu.be/od3tyu7GkWU",
+      "job_id": "od3tyu7GkWU"
     }
   ]
 }

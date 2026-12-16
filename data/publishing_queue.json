@@ -141,7 +141,40 @@
       "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/-hoUGyZGLbs",
       "enqueued_at_utc": "2026-12-11T11:09:18Z"
+    },
+    {
+      "episode_number": 5,
+      "video_id": "od3tyu7GkWU",
+      "title": "How to Win Championship Gold | WR #5",
+      "scheduled_publish_time_utc": "2026-12-17T09:30:00Z",
+      "scheduled_publish_time_ist": "17 Dec 2026, 03:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/od3tyu7GkWU",
+      "enqueued_at_utc": "2026-12-16T16:34:59Z"
+    },
+    {
+      "episode_number": 5,
+      "video_id": "9cuDZAa1PEQ",
+      "title": "NEW CHAMPION?! - Ep #5 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2026-12-17T17:30:00Z",
+      "scheduled_publish_time_ist": "17 Dec 2026, 11:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/9cuDZAa1PEQ",
+      "enqueued_at_utc": "2026-12-16T16:36:20Z"
+    },
+    {
+      "episode_number": 5,
+      "video_id": "zJ0VIlcR4BY",
+      "title": "STEEL CAGE WAR! - Ep #5 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2026-12-18T03:30:00Z",
+      "scheduled_publish_time_ist": "18 Dec 2026, 09:00 AM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/zJ0VIlcR4BY",
+      "enqueued_at_utc": "2026-12-16T16:36:24Z"
     }
   ],
-  "last_updated_utc": "2026-12-13T08:08:10Z"
+  "last_updated_utc": "2026-12-16T16:36:24Z"
 }
