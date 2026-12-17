@@ -159,8 +159,8 @@
       "title": "NEW CHAMPION?! - Ep #5 | Wrestling Revolution #Shorts",
       "scheduled_publish_time_utc": "2026-12-17T17:30:00Z",
       "scheduled_publish_time_ist": "17 Dec 2026, 11:00 PM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/9cuDZAa1PEQ",
       "enqueued_at_utc": "2026-12-16T16:36:20Z"
     },
@@ -176,5 +176,5 @@
       "enqueued_at_utc": "2026-12-16T16:36:24Z"
     }
   ],
-  "last_updated_utc": "2026-12-17T10:20:48Z"
+  "last_updated_utc": "2026-12-17T20:58:19Z"
 }
