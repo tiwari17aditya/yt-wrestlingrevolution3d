@@ -148,8 +148,8 @@
       "title": "How to Win Championship Gold | WR #5",
       "scheduled_publish_time_utc": "2026-12-17T09:30:00Z",
       "scheduled_publish_time_ist": "17 Dec 2026, 03:00 PM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/od3tyu7GkWU",
       "enqueued_at_utc": "2026-12-16T16:34:59Z"
     },
@@ -176,5 +176,5 @@
       "enqueued_at_utc": "2026-12-16T16:36:24Z"
     }
   ],
-  "last_updated_utc": "2026-12-16T16:36:24Z"
+  "last_updated_utc": "2026-12-17T10:20:48Z"
 }
