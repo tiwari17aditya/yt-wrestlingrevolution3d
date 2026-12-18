@@ -174,7 +174,40 @@
       "status": "SCHEDULED",
       "youtube_url": "https://youtu.be/zJ0VIlcR4BY",
       "enqueued_at_utc": "2026-12-16T16:36:24Z"
+    },
+    {
+      "episode_number": 6,
+      "video_id": "BLixyqk00Pk",
+      "title": "Big Contract Signing! | WR #6",
+      "scheduled_publish_time_utc": "2026-12-18T09:30:00Z",
+      "scheduled_publish_time_ist": "18 Dec 2026, 03:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/BLixyqk00Pk",
+      "enqueued_at_utc": "2026-12-18T00:59:09Z"
+    },
+    {
+      "episode_number": 6,
+      "video_id": "v_BMYoSSgWw",
+      "title": "NEW CHAMPION?! - Ep #6 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2026-12-18T17:30:00Z",
+      "scheduled_publish_time_ist": "18 Dec 2026, 11:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/v_BMYoSSgWw",
+      "enqueued_at_utc": "2026-12-18T01:00:36Z"
+    },
+    {
+      "episode_number": 6,
+      "video_id": "TEPAhAvXml8",
+      "title": "STEEL CAGE WAR! - Ep #6 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2026-12-19T03:30:00Z",
+      "scheduled_publish_time_ist": "19 Dec 2026, 09:00 AM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/TEPAhAvXml8",
+      "enqueued_at_utc": "2026-12-18T01:00:41Z"
     }
   ],
-  "last_updated_utc": "2026-12-17T20:58:19Z"
+  "last_updated_utc": "2026-12-18T01:00:41Z"
 }
