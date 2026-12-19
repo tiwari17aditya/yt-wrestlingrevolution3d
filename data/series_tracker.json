@@ -1,6 +1,6 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 7,
+  "current_episode": 8,
   "completed_episodes": [
     {
       "episode": 1,
@@ -43,6 +43,13 @@
       "video_id": "BLixyqk00Pk",
       "youtube_url": "https://youtu.be/BLixyqk00Pk",
       "job_id": "BLixyqk00Pk"
+    },
+    {
+      "episode": 7,
+      "title": "Suplex City Exchange! | WR #7",
+      "video_id": "Vkg4ma8b7QM",
+      "youtube_url": "https://youtu.be/Vkg4ma8b7QM",
+      "job_id": "Vkg4ma8b7QM"
     }
   ]
 }

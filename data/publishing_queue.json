@@ -207,7 +207,40 @@
       "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/TEPAhAvXml8",
       "enqueued_at_utc": "2026-12-18T01:00:41Z"
+    },
+    {
+      "episode_number": 7,
+      "video_id": "Vkg4ma8b7QM",
+      "title": "Suplex City Exchange! | WR #7",
+      "scheduled_publish_time_utc": "2026-12-20T05:30:00Z",
+      "scheduled_publish_time_ist": "20 Dec 2026, 11:00 AM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/Vkg4ma8b7QM",
+      "enqueued_at_utc": "2026-12-19T17:55:43Z"
+    },
+    {
+      "episode_number": 7,
+      "video_id": "y3Y-TZpDHmI",
+      "title": "NEW CHAMPION?! - Ep #7 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2026-12-20T13:30:00Z",
+      "scheduled_publish_time_ist": "20 Dec 2026, 07:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/y3Y-TZpDHmI",
+      "enqueued_at_utc": "2026-12-19T17:57:11Z"
+    },
+    {
+      "episode_number": 7,
+      "video_id": "8FAR4OBwRcI",
+      "title": "STEEL CAGE WAR! - Ep #7 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2026-12-20T23:30:00Z",
+      "scheduled_publish_time_ist": "21 Dec 2026, 05:00 AM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/8FAR4OBwRcI",
+      "enqueued_at_utc": "2026-12-19T17:57:14Z"
     }
   ],
-  "last_updated_utc": "2026-12-19T06:46:09Z"
+  "last_updated_utc": "2026-12-19T17:57:14Z"
 }
