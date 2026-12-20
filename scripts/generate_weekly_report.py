@@ -57,7 +57,7 @@ def main():
 
     if ch:
         print("-" * 65)
-        print(f"📺 Channel:                   {ch.get('channel_title', 'Pulse Vector')}")
+        print(f"📺 Channel:                   {ch.get('channel_title', 'Wrestling Revolution')}")
         print(f"👥 Total Subscribers:         {ch.get('subscriber_count', 0):,}")
         print(f"👁️ Total Channel Views:       {ch.get('total_views', 0):,}")
         print(f"⭐ Algorithmic Health:        {bm.get('channel_health', 'N/A')}")

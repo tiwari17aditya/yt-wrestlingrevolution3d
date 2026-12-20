@@ -16,22 +16,25 @@ logger = get_logger(component="ReportGenerator")
 
 
 class WeeklyReportGenerator:
-    """Aggregates pipeline execution history and channel growth analytics into weekly reports."""
+    """Aggregates pipeline execution history and channel growth analytics into periodic reports."""
 
     def __init__(
         self,
         history_file: Path = Path("data/history.json"),
-        reports_dir: Path = Path("reports/weekly"),
+        reports_dir: Optional[Path] = None,
+        report_type: str = "weekly",
     ) -> None:
+        self.report_type = "monthly" if str(report_type).lower().strip() == "monthly" else "weekly"
         self.history_file = history_file
-        self.reports_dir = reports_dir
+        self.reports_dir = reports_dir or Path(f"reports/{self.report_type}")
         self.reports_dir.mkdir(parents=True, exist_ok=True)
         self.tracker = HistoryTracker(history_file=self.history_file)
 
-    def compile_weekly_summary(self, days: int = 7) -> Dict[str, Any]:
+    def compile_periodic_summary(self, days: Optional[int] = None) -> Dict[str, Any]:
         """Gathers processing history and YouTube metrics for the past `days`."""
+        resolved_days = days if days is not None else (30 if self.report_type == "monthly" else 7)
         now = datetime.now(timezone.utc)
-        cutoff_date = now - timedelta(days=days)
+        cutoff_date = now - timedelta(days=resolved_days)
         cutoff_iso = cutoff_date.isoformat()
 
         all_records = self.tracker.load_records()
@@ -121,10 +124,11 @@ class WeeklyReportGenerator:
         end_str = now.strftime("%Y-%m-%d")
 
         return {
+            "report_type": self.report_type,
             "generated_at": now.isoformat(),
             "start_date": start_str,
             "end_date": end_str,
-            "days_analyzed": days,
+            "days_analyzed": resolved_days,
             "pipeline_metrics": {
                 "total_processed": total_processed,
                 "successful_published": success_count,
@@ -140,8 +144,14 @@ class WeeklyReportGenerator:
             "youtube_metrics": yt_metrics,
         }
 
+    def compile_weekly_summary(self, days: int = 7) -> Dict[str, Any]:
+        """Backward-compatible wrapper returning periodic summary."""
+        return self.compile_periodic_summary(days=days)
+
     def generate_markdown_report(self, summary: Dict[str, Any], output_path: Optional[Path] = None) -> Path:
-        """Renders formatted Markdown summary and saves to reports/weekly/."""
+        """Renders formatted Markdown summary and saves to reports/weekly/ or reports/monthly/."""
+        rtype = str(summary.get("report_type") or self.report_type).lower()
+        period_title = "Monthly" if rtype == "monthly" else "Weekly"
         start_date = summary.get("start_date", "")
         end_date = summary.get("end_date", "")
         pipe = summary.get("pipeline_metrics", {})
@@ -152,10 +162,10 @@ class WeeklyReportGenerator:
         bm = yt.get("benchmarks", {})
 
         if not output_path:
-            output_path = self.reports_dir / f"weekly_report_{end_date}.md"
+            output_path = self.reports_dir / f"{rtype}_report_{end_date}.md"
 
         lines = [
-            f"# 📊 Weekly Pipeline & Channel Performance Report",
+            f"# 📊 {period_title} Pipeline & Channel Performance Report",
             f"**Period**: `{start_date}` to `{end_date}` | **Generated**: `{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}`",
             "",
             "## ⚙️ Automated Pipeline Execution Statistics",
@@ -184,7 +194,7 @@ class WeeklyReportGenerator:
             ])
 
         lines.extend([
-            "## 🎬 Processed Episodes This Week",
+            f"## 🎬 Processed Episodes ({period_title})",
             "",
             "| Date | Episode Title | Duration | Status | YouTube URL |",
             "|:---|:---|:---:|:---:|:---|",
@@ -233,11 +243,13 @@ class WeeklyReportGenerator:
 
         output_path.parent.mkdir(parents=True, exist_ok=True)
         output_path.write_text("\n".join(lines), encoding="utf-8")
-        logger.info(f"Weekly report markdown saved to {output_path}")
+        logger.info(f"{period_title} report markdown saved to {output_path}")
         return output_path
 
     def generate_html_report(self, summary: Dict[str, Any]) -> str:
         """Renders rich responsive HTML executive summary for email dispatch."""
+        rtype = str(summary.get("report_type") or self.report_type).lower()
+        period_upper = "MONTHLY" if rtype == "monthly" else "WEEKLY"
         start_date = summary.get("start_date", "")
         end_date = summary.get("end_date", "")
         pipe = summary.get("pipeline_metrics", {})
@@ -300,7 +312,7 @@ class WeeklyReportGenerator:
         <body>
           <div class="container">
             <div class="header">
-              <h1 class="title">📊 [WEEKLY REPORT] Wrestling Revolution Pipeline</h1>
+              <h1 class="title">📊 [{period_upper} REPORT] Wrestling Revolution Pipeline</h1>
               <p class="subtitle">Summary for {start_date} &mdash; {end_date}</p>
             </div>
             <div class="content">
@@ -326,7 +338,7 @@ class WeeklyReportGenerator:
 
               {f'''
               <div style="background: #1e293b; padding: 14px 18px; border-radius: 8px; margin-bottom: 24px; border: 1px solid #334155;">
-                <p style="margin: 0; color: #38bdf8; font-weight: bold;">📺 YouTube Channel: {ch.get('channel_title', 'Pulse Vector')}</p>
+                <p style="margin: 0; color: #38bdf8; font-weight: bold;">📺 YouTube Channel: {ch.get('channel_title', 'Wrestling Revolution')}</p>
                 <p style="margin: 6px 0 0 0; color: #cbd5e1; font-size: 14px;">
                   👥 <strong>{ch.get('subscriber_count', 0):,}</strong> Subs &nbsp;|&nbsp; 
                   👁️ <strong>{ch.get('total_views', 0):,}</strong> Views &nbsp;|&nbsp; 
@@ -348,7 +360,7 @@ class WeeklyReportGenerator:
                   </tr>
                 </thead>
                 <tbody>
-                  {episodes_html or '<tr><td colspan="5" style="padding: 16px; text-align: center; color: #94a3b8;">No recordings processed this week.</td></tr>'}
+                  {episodes_html or f'<tr><td colspan="5" style="padding: 16px; text-align: center; color: #94a3b8;">No recordings processed in this {rtype} period.</td></tr>'}
                 </tbody>
               </table>
 
@@ -356,44 +368,47 @@ class WeeklyReportGenerator:
 
             </div>
             <div class="footer">
-              Automated Periodic Report &bull; Wrestling Revolution Video Pipeline &bull; Filter Label: <code>Weekly Reports</code>
+              Automated Periodic Report &bull; Wrestling Revolution Video Pipeline &bull; Folder: <code>Wrestling Revolution</code>
             </div>
           </div>
         </body>
         </html>
         """
 
-    def send_weekly_report(
+    def send_report(
         self,
         summary: Dict[str, Any],
         recipients: Optional[List[str]] = None,
     ) -> bool:
-        """Dispatches the weekly report via GmailNotifier or fallback to EmailNotifier."""
+        """Dispatches Weekly or Monthly report via GmailNotifier or SMTP fallback."""
+        rtype = str(summary.get("report_type") or self.report_type).lower()
+        period_tag = "MONTHLY REPORT" if rtype == "monthly" else "WEEKLY REPORT"
         start_date = summary.get("start_date", "")
         end_date = summary.get("end_date", "")
         pipe = summary.get("pipeline_metrics", {})
         published = pipe.get("successful_published", 0)
 
-        # Explicit subject containing "[WEEKLY REPORT]" to match Gmail filter:
-        # "Weekly Report" OR "[WEEKLY REPORT]" -> label: wrestlingRevolution-yt/Weekly Reports
-        subject = f"📊 [WEEKLY REPORT] Wrestling Revolution Pipeline Summary — {start_date} to {end_date} ({published} Published)"
+        subject = (
+            f"📊 [{period_tag}] Wrestling Revolution Pipeline Summary "
+            f"— {start_date} to {end_date} ({published} Published)"
+        )
         html_body = self.generate_html_report(summary)
 
         settings = get_settings()
         target_recipients = recipients or settings.gmail.recipients or settings.smtp.recipients
 
         if not target_recipients:
-            logger.warning("No notification recipients configured; skipping weekly report email dispatch.")
+            logger.warning("No notification recipients configured; skipping periodic report email dispatch.")
             return False
 
         # 1. Try GmailNotifier
         try:
             gmail = GmailNotifier(recipients=target_recipients, sender=settings.gmail.sender)
             if gmail.send_digest_email(subject=subject, html_body=html_body, recipients=target_recipients):
-                logger.info("Weekly report dispatched successfully via Gmail API")
+                logger.info(f"{period_tag} dispatched successfully via Gmail API")
                 return True
         except Exception as ge:
-            logger.warning(f"Gmail API weekly report dispatch failed: {ge}. Attempting SMTP fallback...")
+            logger.warning(f"Gmail API {period_tag} dispatch failed: {ge}. Attempting SMTP fallback...")
 
         # 2. Fallback to EmailNotifier (SMTP)
         try:
@@ -406,9 +421,40 @@ class WeeklyReportGenerator:
             )
             sent = smtp_client.send_digest_email(subject=subject, html_body=html_body, recipients=target_recipients)
             if sent:
-                logger.info("Weekly report dispatched successfully via SMTP fallback")
+                logger.info(f"{period_tag} dispatched successfully via SMTP fallback")
                 return True
         except Exception as se:
-            logger.error(f"SMTP fallback weekly report dispatch also failed: {se}")
+            logger.error(f"SMTP fallback {period_tag} dispatch also failed: {se}")
 
         return False
+
+    def send_weekly_report(
+        self,
+        summary: Dict[str, Any],
+        recipients: Optional[List[str]] = None,
+    ) -> bool:
+        """Dispatches the weekly report via GmailNotifier or fallback to EmailNotifier."""
+        return self.send_report(summary, recipients=recipients)
+
+
+class MonthlyReportGenerator(WeeklyReportGenerator):
+    """Aggregates 30-day pipeline history and YouTube growth metrics into monthly reports."""
+
+    def __init__(
+        self,
+        history_file: Path = Path("data/history.json"),
+        reports_dir: Path = Path("reports/monthly"),
+    ) -> None:
+        super().__init__(history_file=history_file, reports_dir=reports_dir, report_type="monthly")
+
+    def compile_monthly_summary(self, days: int = 30) -> Dict[str, Any]:
+        """Gathers processing history and YouTube metrics for the past `days` (default 30)."""
+        return self.compile_periodic_summary(days=days)
+
+    def send_monthly_report(
+        self,
+        summary: Dict[str, Any],
+        recipients: Optional[List[str]] = None,
+    ) -> bool:
+        """Dispatches the monthly report via GmailNotifier or fallback to EmailNotifier."""
+        return self.send_report(summary, recipients=recipients)

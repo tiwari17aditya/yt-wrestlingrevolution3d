@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.2] - 2026-12-20
+
+### Added & Fixed
+- **Full Weekly & Monthly Report Automation (`src/notifications/report_generator.py`, `scripts/generate_monthly_report.py`, `.github/workflows/monthly_report.yml`, `.github/workflows/weekly_report.yml`)**:
+  - Added `MonthlyReportGenerator` (`compile_monthly_summary`, `send_monthly_report`), `scripts/generate_monthly_report.py` CLI, and `.github/workflows/monthly_report.yml` (cron `0 9 1 * *`) alongside weekly reporting (`cron: '0 9 * * 0'`), saving markdown archives to `reports/monthly/` and `reports/weekly/` and sending `[MONTHLY REPORT] Wrestling Revolution ...` / `[WEEKLY REPORT] Wrestling Revolution ...` HTML digests caught directly by the single-folder Gmail filter.
+
 ## [1.2.1] - 2026-12-20
 
 ### Fixed & Improved

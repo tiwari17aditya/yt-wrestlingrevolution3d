@@ -1,4 +1,4 @@
-name: Weekly Pipeline & Performance Report
+name: Wrestling Revolution Weekly Report
 
 on:
   # Run automatically every Sunday at 09:00 UTC
