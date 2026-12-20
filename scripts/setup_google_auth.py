@@ -11,8 +11,11 @@ from pathlib import Path
 # Add project root to sys.path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from dotenv import load_dotenv
 from google_auth_oauthlib.flow import InstalledAppFlow
 from google.oauth2.credentials import Credentials
+
+load_dotenv()
 
 SCOPES = [
     "https://www.googleapis.com/auth/drive",
@@ -90,29 +93,38 @@ def run_auth_flow() -> None:
 
     # Auto-update .env if it exists
     env_path = Path(".env")
-    if env_path.exists():
+    if env_path.exists() and creds.refresh_token:
+        import re
         content = env_path.read_text(encoding="utf-8")
-        if creds.refresh_token:
-            import re
+        if re.search(r'^GCP_REFRESH_TOKEN=.*$', content, flags=re.MULTILINE):
             content = re.sub(
-                r'GCP_REFRESH_TOKEN=.*',
+                r'^GCP_REFRESH_TOKEN=.*$',
                 f'GCP_REFRESH_TOKEN="{creds.refresh_token}"',
                 content,
+                flags=re.MULTILINE,
             )
-            env_path.write_text(content, encoding="utf-8")
-            print("[SUCCESS] Updated GCP_REFRESH_TOKEN in .env")
+        else:
+            content = content.rstrip() + f'\nGCP_REFRESH_TOKEN="{creds.refresh_token}"\n'
+        env_path.write_text(content, encoding="utf-8")
+        print("[SUCCESS] Updated GCP_REFRESH_TOKEN in .env")
 
     # Automatically sync secrets to GitHub Actions
     try:
         from scripts.sync_github_secrets import sync_secrets
         owner = "tiwari17aditya"
         repo = "yt-wrestlingrevolution3d"
-        secrets_to_sync = {
+        raw_secrets = {
             "GCP_CLIENT_ID": creds.client_id or os.getenv("GCP_CLIENT_ID", ""),
             "GCP_CLIENT_SECRET": creds.client_secret or os.getenv("GCP_CLIENT_SECRET", ""),
             "GCP_REFRESH_TOKEN": creds.refresh_token,
+            "GMAIL_SENDER": os.getenv("GMAIL_SENDER", "addytiwari3@gmail.com"),
             "NOTIFICATION_RECIPIENTS": os.getenv("NOTIFICATION_RECIPIENTS", "addytiwari3@gmail.com"),
+            "SMTP_HOST": os.getenv("SMTP_HOST", ""),
+            "SMTP_PORT": os.getenv("SMTP_PORT", ""),
+            "SMTP_USER": os.getenv("SMTP_USER", ""),
+            "SMTP_PASSWORD": os.getenv("SMTP_PASSWORD", ""),
         }
+        secrets_to_sync = {k: v for k, v in raw_secrets.items() if str(v or "").strip()}
         print("\n[ACTION] Auto-syncing newly generated credentials to GitHub Actions...")
         sync_secrets(owner, repo, secrets_to_sync)
     except Exception as e:

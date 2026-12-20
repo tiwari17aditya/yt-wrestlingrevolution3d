@@ -1,5 +1,6 @@
 """Unified Google Cloud authentication helper for Drive, YouTube, and Gmail APIs."""
 
+import json
 import os
 from pathlib import Path
 from typing import List, Optional
@@ -56,10 +57,19 @@ def get_google_credentials(
             creds.refresh(Request())
             return creds
         except Exception as e:
-            logger.warning(
-                f"Direct OAuth2 Refresh Token failed ({e}). Checking local token file and service account fallbacks...",
-                extra_data={"error": str(e)},
-            )
+            msg = str(e)
+            if "invalid_grant" in msg.lower():
+                logger.warning(
+                    "Direct OAuth2 Refresh Token expired or revoked ('invalid_grant'). "
+                    "Publish your Google Cloud OAuth Consent Screen to Production and re-run "
+                    "'python scripts/setup_google_auth.py' to refresh GCP_REFRESH_TOKEN in GitHub Secrets.",
+                    extra_data={"error": msg},
+                )
+            else:
+                logger.warning(
+                    f"Direct OAuth2 Refresh Token failed ({e}). Checking local token file and service account fallbacks...",
+                    extra_data={"error": msg},
+                )
 
     # 2. Check local token file (config/token.json)
     token_path = token_file or Path(os.getenv("GCP_TOKEN_FILE", "config/token.json"))
@@ -73,7 +83,16 @@ def get_google_credentials(
         except Exception as e:
             logger.warning(f"Failed to load credentials from token file: {e}")
 
-    # 3. Check service account file
+    # 3. Check service account JSON env var or file
+    sa_json_env = os.getenv("GCP_SERVICE_ACCOUNT_JSON") or os.getenv("GOOGLE_SERVICE_ACCOUNT_JSON")
+    if sa_json_env and sa_json_env.strip().startswith("{"):
+        try:
+            info = json.loads(sa_json_env)
+            logger.info("Initializing credentials from Service Account JSON environment variable")
+            return service_account.Credentials.from_service_account_info(info, scopes=scopes)
+        except Exception as e:
+            logger.warning(f"Failed to load service account JSON env var: {e}")
+
     sa_path = service_account_file or Path(os.getenv("GOOGLE_APPLICATION_CREDENTIALS", "config/credentials.json"))
     if sa_path.exists():
         try:

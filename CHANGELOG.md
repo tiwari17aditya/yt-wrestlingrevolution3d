@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.3] - 2026-12-21
+
+### Fixed
+- **GitHub Actions OAuth Diagnostics, SMTP Failure Alerting & Secret Sync (`src/google_auth.py`, `src/main.py`, `.github/workflows/scheduled_pipeline.yml`, `scripts/setup_google_auth.py`)**:
+  - Updated `scripts/setup_google_auth.py` to call `dotenv.load_dotenv()`, reliably update/append `GCP_REFRESH_TOKEN` in `.env`, and sync `GMAIL_SENDER` + optional `SMTP_*` fallback secrets to GitHub Actions.
+  - Added clear `invalid_grant` expiry remediation diagnostics plus `GCP_SERVICE_ACCOUNT_JSON` / `GOOGLE_SERVICE_ACCOUNT_JSON` fallback in `get_google_credentials()`.
+  - Wired `SMTP_*` secrets into `.github/workflows/scheduled_pipeline.yml` and added SMTP failure alert dispatch in `run_drive_cron` when `IngestionError` occurs.
+
 ## [1.2.2] - 2026-12-20
 
 ### Added & Fixed

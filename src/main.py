@@ -1354,6 +1354,26 @@ def run_drive_cron(dry_run: bool = False, limit: int = 1, upload: bool = True, f
 
         except IngestionError as ie:
             logger.error(f"Google Drive Ingestion Error: {ie}")
+            try:
+                from src.notifications.email_client import EmailNotifier
+                smtp_client = EmailNotifier(
+                    host=settings.smtp.host,
+                    port=settings.smtp.port,
+                    user=settings.smtp.user,
+                    password=settings.smtp.password,
+                    recipients=settings.gmail.recipients or settings.smtp.recipients,
+                )
+                smtp_client.send_failure_notification(
+                    video_title="Scheduled Drive Scan (Auth/Ingestion)",
+                    error_details={
+                        "component": getattr(ie, "component", "IngestionModule"),
+                        "operation": getattr(ie, "operation", "connect"),
+                        "root_cause": getattr(ie, "root_cause", str(ie)),
+                        "recovery_action": getattr(ie, "recovery_action", "Re-run scripts/setup_google_auth.py"),
+                    },
+                )
+            except Exception:
+                pass
             return 1
         except Exception as e:
             logger.critical(f"Fatal error during drive-cron execution: {e}", exc_info=True)
