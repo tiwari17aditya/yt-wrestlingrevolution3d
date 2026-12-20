@@ -214,8 +214,8 @@
       "title": "Suplex City Exchange! | WR #7",
       "scheduled_publish_time_utc": "2026-12-20T05:30:00Z",
       "scheduled_publish_time_ist": "20 Dec 2026, 11:00 AM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/Vkg4ma8b7QM",
       "enqueued_at_utc": "2026-12-19T17:55:43Z"
     },
@@ -242,5 +242,5 @@
       "enqueued_at_utc": "2026-12-19T17:57:14Z"
     }
   ],
-  "last_updated_utc": "2026-12-19T17:57:14Z"
+  "last_updated_utc": "2026-12-20T08:36:56Z"
 }
