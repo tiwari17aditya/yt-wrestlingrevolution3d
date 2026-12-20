@@ -170,17 +170,20 @@ python scripts/upload_video_captions.py --video-id <ID>
 # Publish Reach-Maximized Sample Demonstration Video
 python scripts/publish_sample_reach_video.py --privacy unlisted
 
+# Weekly & Monthly Pipeline & Growth Reports
+python scripts/generate_weekly_report.py --days 7 --email
+python scripts/generate_monthly_report.py --days 30 --email
+
+# Single-Folder Gmail Rules Cleanup & XML Sync
+python scripts/setup_gmail_rules.py --apply
+
 # High-CTR Cinematic Grunge Thumbnail Engine
 python scripts/generate_thumbnail.py --episode 13 --upload --video-id <ID>
 ```
 
 ### GitHub Actions Automation
-A scheduled workflow (`.github/workflows/scheduled_pipeline.yml`) runs aligned with creator release rhythms:
-- **Weekdays (Mon–Fri)**: 2 times daily at **3:00 PM IST** (`09:30 UTC`) and **7:00 PM IST** (`13:30 UTC`) (`30 9,13 * * 1-5`).
-- **Weekends (Sat–Sun)**: 4 times daily at **11:00 AM IST** (`05:30 UTC`), **2:00 PM IST** (`08:30 UTC`), **5:00 PM IST** (`11:30 UTC`), and **8:00 PM IST** (`14:30 UTC`) (`30 5,8,11,14 * * 6,0`).
-- Connects to Google Drive API directly (no local file sync needed) and checks `MyDrive/youtube-projects/Wrestling-Revolution/Input`.
-- If no videos are pending, exits cleanly in ~15 seconds.
-- When videos are pending: downloads, renders with AI commentary & soothing music, uploads to YouTube as **`private`**, applies native YouTube scheduled release (`publishAt`) into the next sequential slot (**2 videos/day on weekdays, 3 videos/day on weekends**), records the video in `data/publishing_queue.json`, cleans Drive Input, and dispatches a notification!
+- **Video Processing & Scheduling** (`.github/workflows/scheduled_pipeline.yml`): Runs weekdays at **3:00 PM IST** (`09:30 UTC`) and **7:00 PM IST** (`13:30 UTC`), and weekends at **11:00 AM, 2:00 PM, 5:00 PM, and 8:00 PM IST** (`cron: '*/30 * * * *'` Drive polling). Connects to `MyDrive/youtube-projects/Wrestling-Revolution/Input`, renders with original gameplay audio, randomly picks from 15 numbered cover templates (`01`–`15`), schedules on YouTube (`2/day` weekdays, `3/day` weekends), cleans Drive `Input`, and emails notifications routed to the `Wrestling Revolution` Gmail folder.
+- **Weekly & Monthly Reports** (`.github/workflows/weekly_report.yml` on Sundays `09:00 UTC` & `.github/workflows/monthly_report.yml` on the 1st of every month `09:00 UTC`): Archives Markdown reports to `reports/weekly/` and `reports/monthly/` and dispatches `[WEEKLY REPORT]` / `[MONTHLY REPORT]` HTML email summaries.
 
 ---
 
@@ -188,6 +191,7 @@ A scheduled workflow (`.github/workflows/scheduled_pipeline.yml`) runs aligned w
 
 - [System Architecture](docs/ARCHITECTURE.md)
 - [Developer Guide & Testing](docs/DEVELOPMENT.md)
+- [Gmail Single-Folder Filter Setup](docs/GMAIL_FILTER_SETUP.md)
 - [Changelog](CHANGELOG.md)
 
 ---

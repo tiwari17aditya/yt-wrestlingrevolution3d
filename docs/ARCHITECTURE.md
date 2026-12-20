@@ -163,7 +163,7 @@ The **Automated Wrestling Revolution Video Pipeline** follows strict software en
   - `publish_all(video_path: Path, metadata: VideoPublishMetadata) -> MultiPlatformPublishResult` (in `MultiPlatformPublisher`)
 
 ### 3.7 Notifications & Reporting (`src/notifications/`)
-- **Responsibility**: Format and send HTML status emails for each job, and aggregate statistics for weekly and monthly reports.
+- **Responsibility**: Format and send `[Wrestling Revolution]` HTML status emails (`GmailNotifier`, `EmailNotifier`) for every publish/alert event, and aggregate 7-day weekly & 30-day monthly digests (`WeeklyReportGenerator`, `MonthlyReportGenerator`) archived under `reports/weekly/` and `reports/monthly/` and routed into one unified **`Wrestling Revolution`** Gmail folder (`config/gmail_filters.xml`, `scripts/setup_gmail_rules.py`).
 
 ---
 
