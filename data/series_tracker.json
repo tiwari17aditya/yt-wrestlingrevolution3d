@@ -1,6 +1,6 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 8,
+  "current_episode": 9,
   "completed_episodes": [
     {
       "episode": 1,
@@ -50,6 +50,13 @@
       "video_id": "Vkg4ma8b7QM",
       "youtube_url": "https://youtu.be/Vkg4ma8b7QM",
       "job_id": "Vkg4ma8b7QM"
+    },
+    {
+      "episode": 8,
+      "title": "Championship Belt Chase | WR #8",
+      "video_id": "V6v52mkPksg",
+      "youtube_url": "https://youtu.be/V6v52mkPksg",
+      "job_id": "V6v52mkPksg"
     }
   ]
 }
