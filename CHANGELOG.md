@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed & Improved
 - **Unified Single-Folder Gmail Import Rules (`config/gmail_filters.xml`, `scripts/setup_gmail_rules.py`, `docs/GMAIL_FILTER_SETUP.md`, `src/notifications/`)**:
   - Replaced fragile multi-label Gmail filters with a clean, properly XML-escaped (`&quot;`) 2-rule import file routing **100%** of Wrestling Revolution pipeline, success, failure alert, weekly/monthly report, channel digest, Drive (`Wrestling-Revolution`), and GitHub Actions (`yt-wrestlingrevolution3d`) emails into **one single folder** (`Wrestling Revolution`) with **Skip Inbox** (`shouldArchive=true`), **Never Spam**, and **Never Mark as Important**.
+  - Added `python scripts/setup_gmail_rules.py --apply` via Gmail REST API (`gmail.settings.basic` + `gmail.modify` in `scripts/setup_google_auth.py`) to **automatically delete all legacy/broken project filters and obsolete nested sub-labels**, migrate matching messages into `Wrestling Revolution`, and install clean rules in one step.
   - Added `[Wrestling Revolution]` tag to outgoing `GmailNotifier` and `EmailNotifier` subjects so every email matches unambiguously.
 
 ## [1.2.0] - 2026-12-07

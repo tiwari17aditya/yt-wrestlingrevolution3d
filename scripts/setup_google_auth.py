@@ -19,6 +19,8 @@ SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.force-ssl",
     "https://www.googleapis.com/auth/gmail.send",
+    "https://www.googleapis.com/auth/gmail.modify",
+    "https://www.googleapis.com/auth/gmail.settings.basic",
 ]
 
 
@@ -29,7 +31,7 @@ def run_auth_flow() -> None:
     print("This script configures access for:")
     print(" 1. Google Drive API (Reading Input, moving to Processed)")
     print(" 2. YouTube Data API v3 (Uploading video)")
-    print(" 3. Gmail API (Sending upload notifications)")
+    print(" 3. Gmail API (Sending notifications & managing Gmail filter rules)")
     print("=" * 70)
 
     # Auto-detect config/client_secrets.json or downloaded Google client_secret_*.json

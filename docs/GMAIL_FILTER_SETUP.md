@@ -1,44 +1,34 @@
-# Wrestling Revolution — Gmail Single-Folder Filter Import Guide
+# Wrestling Revolution — Unified Single-Folder Gmail Rules Setup
 
-Clean, fail-safe Gmail filtering that skips your Inbox and organizes **100%** of Wrestling Revolution emails into **one single label (`Wrestling Revolution`)**.
+Clean, fail-safe Gmail filtering that skips your Inbox, moves **100%** of Wrestling Revolution emails into **one single folder (`Wrestling Revolution`)**, and **automatically deletes all older/broken project rules & nested sub-labels**.
 
 ---
 
-## 1. Single Target Label (No Nested Sub-Folders)
+## Option A — 1-Command Automatic Setup (Deletes Old Rules & Sub-Labels)
 
-```text
-📁 Wrestling Revolution   <-- All upload notices, alerts, weekly/monthly reports,
-                              channel digests, Drive notices, and GitHub Actions runs
+Because Gmail's manual XML import format (`config/gmail_filters.xml`) only *creates* rules and cannot delete existing ones, run this once to replace everything automatically via the Gmail REST API:
+
+```bash
+python scripts/setup_gmail_rules.py --apply
 ```
 
-Every rule in [`config/gmail_filters.xml`](../config/gmail_filters.xml) enforces:
-- **Skip Inbox (Archive it):** `shouldArchive = true`
-- **Single Folder:** `label = Wrestling Revolution`
-- **Never mark as Important:** `shouldNeverMarkAsImportant = true`
-- **Never send to Spam:** `shouldNeverSpam = true`
+What `--apply` does automatically:
+1. Ensures the single folder **`Wrestling Revolution`** exists.
+2. **Deletes all existing Wrestling Revolution Gmail filters** (any legacy multi-folder, `Success`, `Alerts`, `Weekly Reports`, `Monthly Reports`, `GitHub Actions`, `wrestlingRevolution-yt`, or broken rules for this project — other personal Gmail filters remain untouched).
+3. **Installs** the 2 clean unified Skip-Inbox rules pointing strictly to **`Wrestling Revolution`**.
+4. **Moves all matching existing emails** (from Inbox and old sub-labels) into **`Wrestling Revolution`** and removes them from Inbox/Important/Spam.
+5. **Deletes obsolete nested sub-labels** (`Wrestling Revolution/Success`, `Alerts`, etc.) so only **one folder** remains.
 
 ---
 
-## 2. How to Import in Gmail Web (1 Minute)
+## Option B — Manual XML Import (`config/gmail_filters.xml`)
 
-1. Open **Gmail** -> click **Settings (⚙️)** -> **See all settings**.
-2. Click the **Filters and Blocked Addresses** tab.
-3. *(Recommended)* Delete any older broken `Wrestling Revolution` filters so there are no conflicts.
-4. Scroll to the bottom and click **Import filters**.
-5. Choose:
+If you prefer manual import in Gmail Web Settings:
+1. Open **Gmail** -> **Settings (⚙️)** -> **See all settings** -> **Filters and Blocked Addresses**.
+2. Delete any older `Wrestling Revolution` filters listed there.
+3. Click **Import filters** -> select `D:\youtube-projects\Wrestling Revolution\config\gmail_filters.xml` -> click **Create filters**.
+4. *(Optional cleanup for Inbox mail)* Search once in Gmail:
    ```text
-   D:\youtube-projects\Wrestling Revolution\config\gmail_filters.xml
+   in:inbox ("Wrestling Revolution" OR "Wrestling-Revolution" OR "| WR #" OR yt-wrestlingrevolution3d)
    ```
-6. Click **Open file**, confirm the rules show **Skip Inbox**, **Apply label: Wrestling Revolution**, **Never send it to Spam**, **Never mark it as important**, and click **Create filters**.
-
----
-
-## 3. Clean Already-Received Inbox Emails (Optional 5-Second Step)
-
-Because Gmail applies newly imported XML filters automatically to **incoming** mail, paste this once into Gmail's top search bar to archive any older messages already sitting in your Inbox:
-
-```text
-in:inbox ("Wrestling Revolution" OR "Wrestling-Revolution" OR "| WR #" OR yt-wrestlingrevolution3d)
-```
-
-Select all results -> click **Labels** -> apply **`Wrestling Revolution`** -> click **Archive**.
+   Select all -> **Labels** -> **`Wrestling Revolution`** -> **Archive**.
