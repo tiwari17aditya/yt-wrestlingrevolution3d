@@ -41,7 +41,7 @@ class EmailNotifier:
             logger.warning("SMTP credentials or recipients not configured; skipping email dispatch.")
             return
 
-        subject = f"🚀 [SUCCESS] Published: {video_title}"
+        subject = f"🚀 [SUCCESS] [Wrestling Revolution] Published: {video_title}"
         body_html = f"""
         <html>
           <body>
@@ -66,7 +66,7 @@ class EmailNotifier:
             logger.warning("SMTP credentials or recipients not configured; skipping email dispatch.")
             return
 
-        subject = f"⚠️ [ALERT] Pipeline Error: {video_title}"
+        subject = f"⚠️ [ALERT] [Wrestling Revolution] Pipeline Error: {video_title}"
         body_html = f"""
         <html>
           <body>

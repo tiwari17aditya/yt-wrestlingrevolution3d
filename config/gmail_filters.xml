@@ -1,84 +1,31 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <feed xmlns='http://www.w3.org/2005/Atom' xmlns:apps='http://schemas.google.com/apps/2006'>
-  <title>Wrestling Revolution Mail Filters</title>
+  <title>Mail Filters</title>
   <id>tag:mail.google.com,2008:filters:</id>
-  <updated>2026-12-07T14:36:19Z</updated>
+  <updated>2026-12-20T12:41:09Z</updated>
   <author>
     <name>Gmail</name>
     <email>no-reply@gmail.com</email>
   </author>
   <entry>
     <category term='filter'></category>
-    <title>Wrestling Revolution Upload Success Notifications</title>
-    <id>tag:mail.google.com,2008:filter:wr_success_notifications</id>
-    <updated>2026-12-07T14:36:19Z</updated>
+    <title>All Wrestling Revolution Pipeline, Digest, Report, Upload &amp; Drive Emails</title>
+    <id>tag:mail.google.com,2008:filter:wr_all_pipeline_mails</id>
+    <updated>2026-12-20T12:41:09Z</updated>
     <content></content>
-    <apps:property name='subject' value='[SUCCESS] OR "Published to YouTube"'/>
-    <apps:property name='hasTheWord' value='"Wrestling Revolution" OR "Wrestling Revolution Pipeline" OR "| WR #"'/>
-    <apps:property name='label' value='Wrestling Revolution/Success'/>
+    <apps:property name='hasTheWord' value='&quot;Wrestling Revolution&quot; OR &quot;Wrestling-Revolution&quot; OR &quot;WrestlingRevolution&quot; OR &quot;| WR #&quot;'/>
+    <apps:property name='label' value='Wrestling Revolution'/>
     <apps:property name='shouldArchive' value='true'/>
     <apps:property name='shouldNeverMarkAsImportant' value='true'/>
     <apps:property name='shouldNeverSpam' value='true'/>
   </entry>
   <entry>
     <category term='filter'></category>
-    <title>Wrestling Revolution Weekly Pipeline Reports</title>
-    <id>tag:mail.google.com,2008:filter:wr_weekly_reports</id>
-    <updated>2026-12-07T14:36:19Z</updated>
+    <title>All Wrestling Revolution GitHub Actions &amp; Repo Notifications</title>
+    <id>tag:mail.google.com,2008:filter:wr_all_github_mails</id>
+    <updated>2026-12-20T12:41:09Z</updated>
     <content></content>
-    <apps:property name='subject' value='"Weekly Report" OR "[WEEKLY REPORT]"'/>
-    <apps:property name='hasTheWord' value='"Wrestling Revolution"'/>
-    <apps:property name='label' value='Wrestling Revolution/Weekly Reports'/>
-    <apps:property name='shouldArchive' value='true'/>
-    <apps:property name='shouldNeverMarkAsImportant' value='true'/>
-    <apps:property name='shouldNeverSpam' value='true'/>
-  </entry>
-  <entry>
-    <category term='filter'></category>
-    <title>Wrestling Revolution Monthly Pipeline Reports</title>
-    <id>tag:mail.google.com,2008:filter:wr_monthly_reports</id>
-    <updated>2026-12-07T14:36:19Z</updated>
-    <content></content>
-    <apps:property name='subject' value='"Monthly Report" OR "[MONTHLY REPORT]"'/>
-    <apps:property name='hasTheWord' value='"Wrestling Revolution"'/>
-    <apps:property name='label' value='Wrestling Revolution/Monthly Reports'/>
-    <apps:property name='shouldArchive' value='true'/>
-    <apps:property name='shouldNeverMarkAsImportant' value='true'/>
-    <apps:property name='shouldNeverSpam' value='true'/>
-  </entry>
-  <entry>
-    <category term='filter'></category>
-    <title>Wrestling Revolution GitHub Actions Notifications</title>
-    <id>tag:mail.google.com,2008:filter:wr_github_actions</id>
-    <updated>2026-12-07T14:36:19Z</updated>
-    <content></content>
-    <apps:property name='from' value='notifications@github.com'/>
-    <apps:property name='hasTheWord' value='yt-wrestlingrevolution3d'/>
-    <apps:property name='label' value='Wrestling Revolution/GitHub Actions'/>
-    <apps:property name='shouldArchive' value='true'/>
-    <apps:property name='shouldNeverMarkAsImportant' value='true'/>
-    <apps:property name='shouldNeverSpam' value='true'/>
-  </entry>
-  <entry>
-    <category term='filter'></category>
-    <title>Wrestling Revolution Pipeline and CI Failure Alerts</title>
-    <id>tag:mail.google.com,2008:filter:wr_pipeline_alerts</id>
-    <updated>2026-12-07T14:36:19Z</updated>
-    <content></content>
-    <apps:property name='subject' value='[ALERT] OR [FAILED] OR "Pipeline Failed" OR "Run failed"'/>
-    <apps:property name='hasTheWord' value='"Wrestling Revolution" OR yt-wrestlingrevolution3d'/>
-    <apps:property name='label' value='Wrestling Revolution/Alerts'/>
-    <apps:property name='shouldArchive' value='true'/>
-    <apps:property name='shouldNeverMarkAsImportant' value='true'/>
-    <apps:property name='shouldNeverSpam' value='true'/>
-  </entry>
-  <entry>
-    <category term='filter'></category>
-    <title>All Wrestling Revolution General Pipeline Emails</title>
-    <id>tag:mail.google.com,2008:filter:wr_general</id>
-    <updated>2026-12-07T14:36:19Z</updated>
-    <content></content>
-    <apps:property name='hasTheWord' value='"Wrestling Revolution Pipeline" OR "Wrestling Revolution Cloud Video Pipeline" OR "Wrestling Revolution Automated Pipeline"'/>
+    <apps:property name='hasTheWord' value='yt-wrestlingrevolution3d OR &quot;tiwari17aditya/yt-wrestlingrevolution3d&quot; OR &quot;wr-video-processing-pipeline&quot;'/>
     <apps:property name='label' value='Wrestling Revolution'/>
     <apps:property name='shouldArchive' value='true'/>
     <apps:property name='shouldNeverMarkAsImportant' value='true'/>

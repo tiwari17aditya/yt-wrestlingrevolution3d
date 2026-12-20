@@ -1,16 +1,11 @@
 #!/usr/bin/env python3
-"""Wrestling Revolution - Gmail Rules & Label Automation Engine (Pulse Vector Standard).
+"""Wrestling Revolution - Unified Single-Folder Gmail Rules & Filter Exporter.
 
-1. Connects to Gmail via IMAP using SMTP_USER & SMTP_APP_PASSWORD (or Gmail API if authorized).
-2. Creates clean hierarchical Gmail labels under "Wrestling Revolution":
-   - Wrestling Revolution
-   - Wrestling Revolution/Success
-   - Wrestling Revolution/Weekly Reports
-   - Wrestling Revolution/Monthly Reports
-   - Wrestling Revolution/Alerts
-   - Wrestling Revolution/GitHub Actions
-3. Retroactively labels, archives (removes Inbox), and unmarks Important on matching emails.
-4. Generates standard XML import file (config/gmail_filters.xml) for 1-click Gmail Filter automation.
+1. Creates ONE single Gmail folder/label ("Wrestling Revolution") via IMAP so all
+   project mails stay easy to manage in one place.
+2. Retroactively labels all matching Wrestling Revolution, YouTube, Drive, and
+   GitHub Actions emails into "Wrestling Revolution" and archives them out of Inbox.
+3. Generates clean Gmail import XML (config/gmail_filters.xml) for 1-click setup.
 """
 
 import email
@@ -32,11 +27,6 @@ dotenv.load_dotenv(ROOT_DIR / ".env")
 PARENT_LABEL = "Wrestling Revolution"
 TARGET_LABELS = [
     PARENT_LABEL,
-    f"{PARENT_LABEL}/Success",
-    f"{PARENT_LABEL}/Weekly Reports",
-    f"{PARENT_LABEL}/Monthly Reports",
-    f"{PARENT_LABEL}/Alerts",
-    f"{PARENT_LABEL}/GitHub Actions",
 ]
 
 
@@ -100,7 +90,9 @@ def organize_existing_emails_imap(m: imaplib.IMAP4_SSL) -> Dict[str, int]:
         for q in (
             'BODY "Wrestling Revolution"',
             'SUBJECT "Wrestling Revolution"',
+            'TEXT "Wrestling-Revolution"',
             'TEXT "yt-wrestlingrevolution3d"',
+            'TEXT "| WR #"',
         ):
             r, d = m.search(None, q)
             if r == "OK" and d and d[0]:
@@ -125,27 +117,18 @@ def organize_existing_emails_imap(m: imaplib.IMAP4_SSL) -> Dict[str, int]:
             msg = email.message_from_bytes(raw_header)
             subject = _clean_header(msg.get("Subject", ""))
             sub_lower = subject.lower()
-            from_lower = _clean_header(msg.get("From", "")).lower()
 
             labels_to_add = [f'"{PARENT_LABEL}"']
             cat = "general"
-
             if "[alert]" in sub_lower or "[failed]" in sub_lower or "pipeline failed" in sub_lower or "run failed" in sub_lower:
-                labels_to_add.append(f'"{PARENT_LABEL}/Alerts"')
                 cat = "alerts"
-                if "github" in from_lower or "yt-wrestlingrevolution3d" in sub_lower:
-                    labels_to_add.append(f'"{PARENT_LABEL}/GitHub Actions"')
-            elif "yt-wrestlingrevolution3d" in sub_lower or "github" in from_lower:
-                labels_to_add.append(f'"{PARENT_LABEL}/GitHub Actions"')
+            elif "yt-wrestlingrevolution3d" in sub_lower:
                 cat = "github"
             elif "weekly report" in sub_lower or "[weekly report]" in sub_lower:
-                labels_to_add.append(f'"{PARENT_LABEL}/Weekly Reports"')
                 cat = "weekly"
             elif "monthly report" in sub_lower or "[monthly report]" in sub_lower:
-                labels_to_add.append(f'"{PARENT_LABEL}/Monthly Reports"')
                 cat = "monthly"
-            elif "[success]" in sub_lower or "published to youtube" in sub_lower:
-                labels_to_add.append(f'"{PARENT_LABEL}/Success"')
+            elif "[success]" in sub_lower or "published" in sub_lower:
                 cat = "success"
 
             label_arg = f"({' '.join(labels_to_add)})"
@@ -165,48 +148,19 @@ def organize_existing_emails_imap(m: imaplib.IMAP4_SSL) -> Dict[str, int]:
 
 
 def generate_gmail_filters_xml(output_path: pathlib.Path) -> pathlib.Path:
-    """Generates clean XML Gmail filter definitions matching Pulse Vector hygiene rules."""
+    """Generates clean Gmail-importable XML bound strictly to ONE label with Skip Inbox enabled."""
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     entries = [
         {
-            "id": "wr_success_notifications",
-            "title": "Wrestling Revolution Upload Success Notifications",
-            "subject": '[SUCCESS] OR "Published to YouTube"',
-            "hasTheWord": '"Wrestling Revolution" OR "Wrestling Revolution Pipeline" OR "| WR #"',
-            "label": f"{PARENT_LABEL}/Success",
+            "id": "wr_all_pipeline_mails",
+            "title": "All Wrestling Revolution Pipeline, Digest, Report, Upload & Drive Emails",
+            "hasTheWord": '"Wrestling Revolution" OR "Wrestling-Revolution" OR "WrestlingRevolution" OR "| WR #"',
+            "label": PARENT_LABEL,
         },
         {
-            "id": "wr_weekly_reports",
-            "title": "Wrestling Revolution Weekly Pipeline Reports",
-            "subject": '"Weekly Report" OR "[WEEKLY REPORT]"',
-            "hasTheWord": '"Wrestling Revolution"',
-            "label": f"{PARENT_LABEL}/Weekly Reports",
-        },
-        {
-            "id": "wr_monthly_reports",
-            "title": "Wrestling Revolution Monthly Pipeline Reports",
-            "subject": '"Monthly Report" OR "[MONTHLY REPORT]"',
-            "hasTheWord": '"Wrestling Revolution"',
-            "label": f"{PARENT_LABEL}/Monthly Reports",
-        },
-        {
-            "id": "wr_github_actions",
-            "title": "Wrestling Revolution GitHub Actions Notifications",
-            "from": "notifications@github.com",
-            "hasTheWord": "yt-wrestlingrevolution3d",
-            "label": f"{PARENT_LABEL}/GitHub Actions",
-        },
-        {
-            "id": "wr_pipeline_alerts",
-            "title": "Wrestling Revolution Pipeline and CI Failure Alerts",
-            "subject": '[ALERT] OR [FAILED] OR "Pipeline Failed" OR "Run failed"',
-            "hasTheWord": '"Wrestling Revolution" OR yt-wrestlingrevolution3d',
-            "label": f"{PARENT_LABEL}/Alerts",
-        },
-        {
-            "id": "wr_general",
-            "title": "All Wrestling Revolution General Pipeline Emails",
-            "hasTheWord": '"Wrestling Revolution Pipeline" OR "Wrestling Revolution Cloud Video Pipeline" OR "Wrestling Revolution Automated Pipeline"',
+            "id": "wr_all_github_mails",
+            "title": "All Wrestling Revolution GitHub Actions & Repo Notifications",
+            "hasTheWord": 'yt-wrestlingrevolution3d OR "tiwari17aditya/yt-wrestlingrevolution3d" OR "wr-video-processing-pipeline"',
             "label": PARENT_LABEL,
         },
     ]
@@ -214,7 +168,7 @@ def generate_gmail_filters_xml(output_path: pathlib.Path) -> pathlib.Path:
     xml_lines = [
         "<?xml version='1.0' encoding='UTF-8'?>",
         "<feed xmlns='http://www.w3.org/2005/Atom' xmlns:apps='http://schemas.google.com/apps/2006'>",
-        "  <title>Wrestling Revolution Mail Filters</title>",
+        "  <title>Mail Filters</title>",
         "  <id>tag:mail.google.com,2008:filters:</id>",
         f"  <updated>{now_iso}</updated>",
         "  <author>",
@@ -234,7 +188,7 @@ def generate_gmail_filters_xml(output_path: pathlib.Path) -> pathlib.Path:
         ])
         for prop_name in ("from", "subject", "hasTheWord"):
             if prop_name in e:
-                val = xml.sax.saxutils.escape(e[prop_name], {"'": "&apos;"})
+                val = xml.sax.saxutils.escape(e[prop_name], {'"': "&quot;", "'": "&apos;"})
                 xml_lines.append(f"    <apps:property name='{prop_name}' value='{val}'/>")
         xml_lines.extend([
             f"    <apps:property name='label' value='{xml.sax.saxutils.escape(e['label'])}'/>",

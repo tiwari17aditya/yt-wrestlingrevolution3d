@@ -94,7 +94,7 @@ class GmailNotifier:
         tracks = details.get("soundtrack_tracks", [])
         tracks_html = "".join([f"<li>🎵 {t}</li>" for t in tracks]) or "<li>Royalty-free soothing background track</li>"
 
-        subject = f"🚀 [SUCCESS] Published to YouTube: {video_title}"
+        subject = f"🚀 [SUCCESS] [Wrestling Revolution] Published to YouTube: {video_title}"
         body_html = f"""
         <!DOCTYPE html>
         <html>
@@ -156,7 +156,7 @@ class GmailNotifier:
         if not self.service:
             return
 
-        subject = f"⚠️ [ALERT] Pipeline Failed: {video_title}"
+        subject = f"⚠️ [ALERT] [Wrestling Revolution] Pipeline Failed: {video_title}"
         body_html = f"""
         <!DOCTYPE html>
         <html>
