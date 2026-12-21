@@ -1,6 +1,6 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 9,
+  "current_episode": 10,
   "completed_episodes": [
     {
       "episode": 1,
@@ -57,6 +57,13 @@
       "video_id": "V6v52mkPksg",
       "youtube_url": "https://youtu.be/V6v52mkPksg",
       "job_id": "V6v52mkPksg"
+    },
+    {
+      "episode": 9,
+      "title": "Three-Count Pinfall! | WR #9",
+      "video_id": "zVjJqOfX1ko",
+      "youtube_url": "https://youtu.be/zVjJqOfX1ko",
+      "job_id": "zVjJqOfX1ko"
     }
   ]
 }

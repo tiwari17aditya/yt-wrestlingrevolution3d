@@ -247,8 +247,8 @@
       "title": "Championship Belt Chase | WR #8",
       "scheduled_publish_time_utc": "2026-12-21T09:30:00Z",
       "scheduled_publish_time_ist": "21 Dec 2026, 03:00 PM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/V6v52mkPksg",
       "enqueued_at_utc": "2026-12-20T23:04:21Z"
     },
@@ -258,8 +258,8 @@
       "title": "NEW CHAMPION?! - Ep #8 | Wrestling Revolution #Shorts",
       "scheduled_publish_time_utc": "2026-12-21T17:30:00Z",
       "scheduled_publish_time_ist": "21 Dec 2026, 11:00 PM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/w7y6i4TzzmY",
       "enqueued_at_utc": "2026-12-20T23:05:40Z"
     },
@@ -273,7 +273,40 @@
       "status": "SCHEDULED",
       "youtube_url": "https://youtu.be/IjpArVUUmMQ",
       "enqueued_at_utc": "2026-12-20T23:05:43Z"
+    },
+    {
+      "episode_number": 9,
+      "video_id": "zVjJqOfX1ko",
+      "title": "Three-Count Pinfall! | WR #9",
+      "scheduled_publish_time_utc": "2026-12-22T09:30:00Z",
+      "scheduled_publish_time_ist": "22 Dec 2026, 03:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/zVjJqOfX1ko",
+      "enqueued_at_utc": "2026-12-21T18:48:46Z"
+    },
+    {
+      "episode_number": 9,
+      "video_id": "IcoxJkgscdw",
+      "title": "NEW CHAMPION?! - Ep #9 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2026-12-22T17:30:00Z",
+      "scheduled_publish_time_ist": "22 Dec 2026, 11:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/IcoxJkgscdw",
+      "enqueued_at_utc": "2026-12-21T18:50:27Z"
+    },
+    {
+      "episode_number": 9,
+      "video_id": "wd03MUh_wGQ",
+      "title": "STEEL CAGE WAR! - Ep #9 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2026-12-23T03:30:00Z",
+      "scheduled_publish_time_ist": "23 Dec 2026, 09:00 AM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/wd03MUh_wGQ",
+      "enqueued_at_utc": "2026-12-21T18:50:35Z"
     }
   ],
-  "last_updated_utc": "2026-12-21T01:52:05Z"
+  "last_updated_utc": "2026-12-21T18:50:35Z"
 }
