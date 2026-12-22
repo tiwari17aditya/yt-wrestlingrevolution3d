@@ -291,8 +291,8 @@
       "title": "NEW CHAMPION?! - Ep #9 | Wrestling Revolution #Shorts",
       "scheduled_publish_time_utc": "2026-12-22T17:30:00Z",
       "scheduled_publish_time_ist": "22 Dec 2026, 11:00 PM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/IcoxJkgscdw",
       "enqueued_at_utc": "2026-12-21T18:50:27Z"
     },
@@ -306,7 +306,40 @@
       "status": "SCHEDULED",
       "youtube_url": "https://youtu.be/wd03MUh_wGQ",
       "enqueued_at_utc": "2026-12-21T18:50:35Z"
+    },
+    {
+      "episode_number": 10,
+      "video_id": "mRqvR9C5o54",
+      "title": "Hardcore Ringside Brawl | WR #10",
+      "scheduled_publish_time_utc": "2026-12-23T09:30:00Z",
+      "scheduled_publish_time_ist": "23 Dec 2026, 03:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/mRqvR9C5o54",
+      "enqueued_at_utc": "2026-12-22T21:35:05Z"
+    },
+    {
+      "episode_number": 10,
+      "video_id": "CocJ-5JwGQ8",
+      "title": "NEW CHAMPION?! - Ep #10 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2026-12-23T17:30:00Z",
+      "scheduled_publish_time_ist": "23 Dec 2026, 11:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/CocJ-5JwGQ8",
+      "enqueued_at_utc": "2026-12-22T21:36:47Z"
+    },
+    {
+      "episode_number": 10,
+      "video_id": "NNRisylvKqw",
+      "title": "STEEL CAGE WAR! - Ep #10 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2026-12-24T03:30:00Z",
+      "scheduled_publish_time_ist": "24 Dec 2026, 09:00 AM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/NNRisylvKqw",
+      "enqueued_at_utc": "2026-12-22T21:36:52Z"
     }
   ],
-  "last_updated_utc": "2026-12-22T15:15:49Z"
+  "last_updated_utc": "2026-12-22T21:36:52Z"
 }

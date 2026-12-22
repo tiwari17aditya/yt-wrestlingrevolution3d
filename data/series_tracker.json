@@ -1,6 +1,6 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 10,
+  "current_episode": 11,
   "completed_episodes": [
     {
       "episode": 1,
@@ -64,6 +64,13 @@
       "video_id": "zVjJqOfX1ko",
       "youtube_url": "https://youtu.be/zVjJqOfX1ko",
       "job_id": "zVjJqOfX1ko"
+    },
+    {
+      "episode": 10,
+      "title": "Hardcore Ringside Brawl | WR #10",
+      "video_id": "mRqvR9C5o54",
+      "youtube_url": "https://youtu.be/mRqvR9C5o54",
+      "job_id": "mRqvR9C5o54"
     }
   ]
 }
