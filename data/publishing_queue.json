@@ -280,8 +280,8 @@
       "title": "Three-Count Pinfall! | WR #9",
       "scheduled_publish_time_utc": "2026-12-22T09:30:00Z",
       "scheduled_publish_time_ist": "22 Dec 2026, 03:00 PM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/zVjJqOfX1ko",
       "enqueued_at_utc": "2026-12-21T18:48:46Z"
     },
@@ -308,5 +308,5 @@
       "enqueued_at_utc": "2026-12-21T18:50:35Z"
     }
   ],
-  "last_updated_utc": "2026-12-22T07:24:07Z"
+  "last_updated_utc": "2026-12-22T15:15:49Z"
 }
