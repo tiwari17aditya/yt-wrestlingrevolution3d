@@ -339,7 +339,40 @@
       "status": "SCHEDULED",
       "youtube_url": "https://youtu.be/NNRisylvKqw",
       "enqueued_at_utc": "2026-12-22T21:36:52Z"
+    },
+    {
+      "episode_number": 11,
+      "video_id": "B-BMlEr2yQs",
+      "title": "Submission Tap Out! | WR #11",
+      "scheduled_publish_time_utc": "2026-12-24T09:30:00Z",
+      "scheduled_publish_time_ist": "24 Dec 2026, 03:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/B-BMlEr2yQs",
+      "enqueued_at_utc": "2026-12-23T01:32:20Z"
+    },
+    {
+      "episode_number": 11,
+      "video_id": "cTS1iZwNK7A",
+      "title": "NEW CHAMPION?! - Ep #11 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2026-12-24T17:30:00Z",
+      "scheduled_publish_time_ist": "24 Dec 2026, 11:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/cTS1iZwNK7A",
+      "enqueued_at_utc": "2026-12-23T01:33:54Z"
+    },
+    {
+      "episode_number": 11,
+      "video_id": "7tfUSj1C91M",
+      "title": "STEEL CAGE WAR! - Ep #11 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2026-12-25T03:30:00Z",
+      "scheduled_publish_time_ist": "25 Dec 2026, 09:00 AM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/7tfUSj1C91M",
+      "enqueued_at_utc": "2026-12-23T01:33:58Z"
     }
   ],
-  "last_updated_utc": "2026-12-22T21:36:52Z"
+  "last_updated_utc": "2026-12-23T01:33:58Z"
 }

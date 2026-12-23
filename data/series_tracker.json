@@ -1,6 +1,6 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 11,
+  "current_episode": 12,
   "completed_episodes": [
     {
       "episode": 1,
@@ -71,6 +71,13 @@
       "video_id": "mRqvR9C5o54",
       "youtube_url": "https://youtu.be/mRqvR9C5o54",
       "job_id": "mRqvR9C5o54"
+    },
+    {
+      "episode": 11,
+      "title": "Submission Tap Out! | WR #11",
+      "video_id": "B-BMlEr2yQs",
+      "youtube_url": "https://youtu.be/B-BMlEr2yQs",
+      "job_id": "B-BMlEr2yQs"
     }
   ]
 }
