@@ -1,6 +1,6 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 12,
+  "current_episode": 13,
   "completed_episodes": [
     {
       "episode": 1,
@@ -78,6 +78,13 @@
       "video_id": "B-BMlEr2yQs",
       "youtube_url": "https://youtu.be/B-BMlEr2yQs",
       "job_id": "B-BMlEr2yQs"
+    },
+    {
+      "episode": 12,
+      "title": "Career Contract Showdown | WR #12",
+      "video_id": "xdpbrWHfBjs",
+      "youtube_url": "https://youtu.be/xdpbrWHfBjs",
+      "job_id": "xdpbrWHfBjs"
     }
   ]
 }
