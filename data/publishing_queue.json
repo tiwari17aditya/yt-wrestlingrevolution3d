@@ -346,8 +346,8 @@
       "title": "Submission Tap Out! | WR #11",
       "scheduled_publish_time_utc": "2026-12-24T09:30:00Z",
       "scheduled_publish_time_ist": "24 Dec 2026, 03:00 PM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/B-BMlEr2yQs",
       "enqueued_at_utc": "2026-12-23T01:32:20Z"
     },
@@ -471,7 +471,40 @@
       "status": "SCHEDULED",
       "youtube_url": "https://youtu.be/TMNZW_SrYvc",
       "enqueued_at_utc": "2026-12-24T02:21:57Z"
+    },
+    {
+      "episode_number": 15,
+      "video_id": "IBzrUCYAPa8",
+      "title": "Undisputed Gold Pursuit | WR #15",
+      "scheduled_publish_time_utc": "2026-12-28T09:30:00Z",
+      "scheduled_publish_time_ist": "28 Dec 2026, 03:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/IBzrUCYAPa8",
+      "enqueued_at_utc": "2026-12-24T15:57:01Z"
+    },
+    {
+      "episode_number": 15,
+      "video_id": "r6IvMDCDMiM",
+      "title": "NEW CHAMPION?! - Ep #15 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2026-12-28T17:30:00Z",
+      "scheduled_publish_time_ist": "28 Dec 2026, 11:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/r6IvMDCDMiM",
+      "enqueued_at_utc": "2026-12-24T15:58:16Z"
+    },
+    {
+      "episode_number": 15,
+      "video_id": "4jc2Wlr9eSE",
+      "title": "STEEL CAGE WAR! - Ep #15 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2026-12-29T03:30:00Z",
+      "scheduled_publish_time_ist": "29 Dec 2026, 09:00 AM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/4jc2Wlr9eSE",
+      "enqueued_at_utc": "2026-12-24T15:58:20Z"
     }
   ],
-  "last_updated_utc": "2026-12-24T08:20:49Z"
+  "last_updated_utc": "2026-12-24T15:58:20Z"
 }

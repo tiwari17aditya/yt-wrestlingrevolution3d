@@ -1,6 +1,6 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 15,
+  "current_episode": 16,
   "completed_episodes": [
     {
       "episode": 1,
@@ -99,6 +99,13 @@
       "video_id": "LKIBgwcmiRc",
       "youtube_url": "https://youtu.be/LKIBgwcmiRc",
       "job_id": "LKIBgwcmiRc"
+    },
+    {
+      "episode": 15,
+      "title": "Undisputed Gold Pursuit | WR #15",
+      "video_id": "IBzrUCYAPa8",
+      "youtube_url": "https://youtu.be/IBzrUCYAPa8",
+      "job_id": "IBzrUCYAPa8"
     }
   ]
 }
