@@ -1,6 +1,6 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 16,
+  "current_episode": 17,
   "completed_episodes": [
     {
       "episode": 1,
@@ -106,6 +106,13 @@
       "video_id": "IBzrUCYAPa8",
       "youtube_url": "https://youtu.be/IBzrUCYAPa8",
       "job_id": "IBzrUCYAPa8"
+    },
+    {
+      "episode": 16,
+      "title": "Backstage Locker Brawl! | WR #16",
+      "video_id": "hRKhzjman-E",
+      "youtube_url": "https://youtu.be/hRKhzjman-E",
+      "job_id": "hRKhzjman-E"
     }
   ]
 }

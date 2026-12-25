@@ -390,8 +390,8 @@
       "title": "NEW CHAMPION?! - Ep #12 | Wrestling Revolution #Shorts",
       "scheduled_publish_time_utc": "2026-12-25T17:30:00Z",
       "scheduled_publish_time_ist": "25 Dec 2026, 11:00 PM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/7W1HLCq1P2M",
       "enqueued_at_utc": "2026-12-23T15:48:55Z"
     },
@@ -504,7 +504,40 @@
       "status": "SCHEDULED",
       "youtube_url": "https://youtu.be/4jc2Wlr9eSE",
       "enqueued_at_utc": "2026-12-24T15:58:20Z"
+    },
+    {
+      "episode_number": 16,
+      "video_id": "hRKhzjman-E",
+      "title": "Backstage Locker Brawl! | WR #16",
+      "scheduled_publish_time_utc": "2026-12-29T09:30:00Z",
+      "scheduled_publish_time_ist": "29 Dec 2026, 03:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/hRKhzjman-E",
+      "enqueued_at_utc": "2026-12-25T21:43:55Z"
+    },
+    {
+      "episode_number": 16,
+      "video_id": "CkwbJrNVlM0",
+      "title": "NEW CHAMPION?! - Ep #16 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2026-12-29T17:30:00Z",
+      "scheduled_publish_time_ist": "29 Dec 2026, 11:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/CkwbJrNVlM0",
+      "enqueued_at_utc": "2026-12-25T21:45:12Z"
+    },
+    {
+      "episode_number": 16,
+      "video_id": "J5Dwr_dLw6U",
+      "title": "STEEL CAGE WAR! - Ep #16 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2026-12-30T03:30:00Z",
+      "scheduled_publish_time_ist": "30 Dec 2026, 09:00 AM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/J5Dwr_dLw6U",
+      "enqueued_at_utc": "2026-12-25T21:45:17Z"
     }
   ],
-  "last_updated_utc": "2026-12-25T16:16:18Z"
+  "last_updated_utc": "2026-12-25T21:45:17Z"
 }
