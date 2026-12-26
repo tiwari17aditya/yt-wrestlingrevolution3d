@@ -1,6 +1,6 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 17,
+  "current_episode": 18,
   "completed_episodes": [
     {
       "episode": 1,
@@ -113,6 +113,13 @@
       "video_id": "hRKhzjman-E",
       "youtube_url": "https://youtu.be/hRKhzjman-E",
       "job_id": "hRKhzjman-E"
+    },
+    {
+      "episode": 17,
+      "title": "Championship Run Week 17 | WR #17",
+      "video_id": "CaNStOr1a7M",
+      "youtube_url": "https://youtu.be/CaNStOr1a7M",
+      "job_id": "CaNStOr1a7M"
     }
   ]
 }
