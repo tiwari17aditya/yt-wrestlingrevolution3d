@@ -603,7 +603,40 @@
       "status": "SCHEDULED",
       "youtube_url": "https://youtu.be/oSSOxU7LSI0",
       "enqueued_at_utc": "2026-12-26T19:25:20Z"
+    },
+    {
+      "episode_number": 19,
+      "video_id": "QIQqXQvlV0I",
+      "title": "Championship Run Week 19 | WR #19",
+      "scheduled_publish_time_utc": "2027-01-01T09:30:00Z",
+      "scheduled_publish_time_ist": "01 Jan 2027, 03:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/QIQqXQvlV0I",
+      "enqueued_at_utc": "2026-12-26T23:11:08Z"
+    },
+    {
+      "episode_number": 19,
+      "video_id": "3NXYF84L6Hg",
+      "title": "NEW CHAMPION?! - Ep #19 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2027-01-01T17:30:00Z",
+      "scheduled_publish_time_ist": "01 Jan 2027, 11:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/3NXYF84L6Hg",
+      "enqueued_at_utc": "2026-12-26T23:12:42Z"
+    },
+    {
+      "episode_number": 19,
+      "video_id": "sBmGhb00YsI",
+      "title": "STEEL CAGE WAR! - Ep #19 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2027-01-02T03:30:00Z",
+      "scheduled_publish_time_ist": "02 Jan 2027, 09:00 AM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/sBmGhb00YsI",
+      "enqueued_at_utc": "2026-12-26T23:12:45Z"
     }
   ],
-  "last_updated_utc": "2026-12-26T19:25:20Z"
+  "last_updated_utc": "2026-12-26T23:12:45Z"
 }

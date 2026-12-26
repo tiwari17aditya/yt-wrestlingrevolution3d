@@ -1348,5 +1348,80 @@
       },
       "md5_checksum": "9c4e092d164b89a73dbbe8473eb5e20f"
     }
+  },
+  {
+    "job_id": "job_20261226_231246",
+    "timestamp": "2026-12-26T23:12:46.472361+00:00",
+    "input_filename": "ScreenRecording_12-26-2026 20-08-03_1.mp4",
+    "output_filename": "ScreenRecording_12-26-2026_20-08-03_1_Processed_26122026.mp4",
+    "status": "SUCCESS",
+    "video_id": "QIQqXQvlV0I",
+    "youtube_url": "https://youtu.be/QIQqXQvlV0I",
+    "details": {
+      "video_id": "QIQqXQvlV0I",
+      "youtube_url": "https://youtu.be/QIQqXQvlV0I",
+      "scheduled_publish_time_utc": "2027-01-01T09:30:00Z",
+      "scheduled_publish_time_ist": "01 Jan 2027, 03:00 PM IST",
+      "privacy_status": "private",
+      "video_output": "output/ScreenRecording_12-26-2026_20-08-03_1_Processed_26122026.mp4",
+      "metadata_output": "output/ScreenRecording_12-26-2026_20-08-03_1_Processed_26122026_metadata.json",
+      "thumbnail_output": "output/ScreenRecording_12-26-2026_20-08-03_1_Processed_26122026_thumbnail.jpg",
+      "title_candidates": {
+        "action_hook": "Main Event Matchup! | WR #19",
+        "curiosity": "Can We Win Main Event Matchup? | WR #19",
+        "walkthrough": "Week 19: Main Event Matchup | WR #19",
+        "search_guide": "How to Win Championship Gold | WR #19"
+      },
+      "duration_seconds": 799.381667,
+      "soundtrack_tracks": [],
+      "subtitles_burned": true,
+      "privacy_scanned": true,
+      "privacy_redacted": false,
+      "privacy_redactions_count": 0,
+      "ads_removed_count": 0,
+      "ads_removed": [],
+      "companion_short": {
+        "path": "data/shorts/short_ep19_ScreenRecording_12-26-2026_20-08-03_1_Processed_26122026.mp4",
+        "youtube_url": "https://youtu.be/3NXYF84L6Hg",
+        "video_id": "3NXYF84L6Hg",
+        "viral_moment": {
+          "start_time": 88.8,
+          "duration": 35.0,
+          "headline": "NEW CHAMPION?!",
+          "subtitle": "WORLD TITLE ON THE LINE",
+          "hook_type": "rare_loot",
+          "urgency_badge": "\ud83d\udd25 CHAMPIONSHIP CLASH! \ud83d\udd25"
+        },
+        "all_shorts": [
+          {
+            "path": "data/shorts/short_ep19_ScreenRecording_12-26-2026_20-08-03_1_Processed_26122026.mp4",
+            "youtube_url": "https://youtu.be/3NXYF84L6Hg",
+            "video_id": "3NXYF84L6Hg",
+            "viral_moment": {
+              "start_time": 88.8,
+              "duration": 35.0,
+              "headline": "NEW CHAMPION?!",
+              "subtitle": "WORLD TITLE ON THE LINE",
+              "hook_type": "rare_loot",
+              "urgency_badge": "\ud83d\udd25 CHAMPIONSHIP CLASH! \ud83d\udd25"
+            }
+          },
+          {
+            "path": "data/shorts/short_ep19_clip2_ScreenRecording_12-26-2026_20-08-03_1_Processed_26122026.mp4",
+            "youtube_url": "https://youtu.be/sBmGhb00YsI",
+            "video_id": "sBmGhb00YsI",
+            "viral_moment": {
+              "start_time": 444.1,
+              "duration": 35.0,
+              "headline": "STEEL CAGE WAR!",
+              "subtitle": "TOP ROPE TABLE SMASH",
+              "hook_type": "rare_loot",
+              "urgency_badge": "\ud83d\udd25 INSANE HARDCORE SPOT! \ud83d\udd25"
+            }
+          }
+        ]
+      },
+      "md5_checksum": "1e3b2ea8279203bbb69668c14f9463b2"
+    }
   }
 ]

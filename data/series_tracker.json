@@ -1,6 +1,6 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 19,
+  "current_episode": 20,
   "completed_episodes": [
     {
       "episode": 1,
@@ -127,6 +127,13 @@
       "video_id": "2fzdxYSfN7o",
       "youtube_url": "https://youtu.be/2fzdxYSfN7o",
       "job_id": "2fzdxYSfN7o"
+    },
+    {
+      "episode": 19,
+      "title": "Championship Run Week 19 | WR #19",
+      "video_id": "QIQqXQvlV0I",
+      "youtube_url": "https://youtu.be/QIQqXQvlV0I",
+      "job_id": "QIQqXQvlV0I"
     }
   ]
 }
