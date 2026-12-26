@@ -1,6 +1,6 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 18,
+  "current_episode": 19,
   "completed_episodes": [
     {
       "episode": 1,
@@ -120,6 +120,13 @@
       "video_id": "CaNStOr1a7M",
       "youtube_url": "https://youtu.be/CaNStOr1a7M",
       "job_id": "CaNStOr1a7M"
+    },
+    {
+      "episode": 18,
+      "title": "Championship Run Week 18 | WR #18",
+      "video_id": "2fzdxYSfN7o",
+      "youtube_url": "https://youtu.be/2fzdxYSfN7o",
+      "job_id": "2fzdxYSfN7o"
     }
   ]
 }
