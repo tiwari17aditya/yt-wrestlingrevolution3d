@@ -401,8 +401,8 @@
       "title": "STEEL CAGE WAR! - Ep #12 | Wrestling Revolution #Shorts",
       "scheduled_publish_time_utc": "2026-12-26T03:30:00Z",
       "scheduled_publish_time_ist": "26 Dec 2026, 09:00 AM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/zJNqS0ekHTg",
       "enqueued_at_utc": "2026-12-23T15:48:59Z"
     },
@@ -412,8 +412,8 @@
       "title": "Top Rope Title Defense | WR #13",
       "scheduled_publish_time_utc": "2026-12-26T05:30:00Z",
       "scheduled_publish_time_ist": "26 Dec 2026, 11:00 AM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/kf3C2SZn6mY",
       "enqueued_at_utc": "2026-12-23T21:34:33Z"
     },
@@ -572,5 +572,5 @@
       "enqueued_at_utc": "2026-12-26T02:03:38Z"
     }
   ],
-  "last_updated_utc": "2026-12-26T02:03:38Z"
+  "last_updated_utc": "2026-12-26T07:46:33Z"
 }
