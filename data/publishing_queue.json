@@ -735,7 +735,29 @@
       "status": "SCHEDULED",
       "youtube_url": "https://youtu.be/CtwRgFwWZ_Q",
       "enqueued_at_utc": "2026-12-27T16:43:34Z"
+    },
+    {
+      "episode_number": 23,
+      "video_id": "69uAit6R5js",
+      "title": "Championship Run Week 23 | WR #23",
+      "scheduled_publish_time_utc": "2027-01-05T09:30:00Z",
+      "scheduled_publish_time_ist": "05 Jan 2027, 03:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/69uAit6R5js",
+      "enqueued_at_utc": "2026-12-27T20:59:40Z"
+    },
+    {
+      "episode_number": 23,
+      "video_id": "PuUhxJTE05A",
+      "title": "NEW CHAMPION?! - Ep #23 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2027-01-05T17:30:00Z",
+      "scheduled_publish_time_ist": "05 Jan 2027, 11:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/PuUhxJTE05A",
+      "enqueued_at_utc": "2026-12-27T21:00:19Z"
     }
   ],
-  "last_updated_utc": "2026-12-27T16:43:34Z"
+  "last_updated_utc": "2026-12-27T21:00:19Z"
 }

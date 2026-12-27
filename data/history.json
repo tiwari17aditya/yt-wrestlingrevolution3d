@@ -1648,5 +1648,67 @@
       },
       "md5_checksum": "d71612548300ff70188a63a6456b0d18"
     }
+  },
+  {
+    "job_id": "job_20261227_210020",
+    "timestamp": "2026-12-27T21:00:20.786096+00:00",
+    "input_filename": "ScreenRecording_12-26-2026 21-05-57_1.mp4",
+    "output_filename": "ScreenRecording_12-26-2026_21-05-57_1_Processed_27122026.mp4",
+    "status": "SUCCESS",
+    "video_id": "69uAit6R5js",
+    "youtube_url": "https://youtu.be/69uAit6R5js",
+    "details": {
+      "video_id": "69uAit6R5js",
+      "youtube_url": "https://youtu.be/69uAit6R5js",
+      "scheduled_publish_time_utc": "2027-01-05T09:30:00Z",
+      "scheduled_publish_time_ist": "05 Jan 2027, 03:00 PM IST",
+      "privacy_status": "private",
+      "video_output": "output/ScreenRecording_12-26-2026_21-05-57_1_Processed_27122026.mp4",
+      "metadata_output": "output/ScreenRecording_12-26-2026_21-05-57_1_Processed_27122026_metadata.json",
+      "thumbnail_output": "output/ScreenRecording_12-26-2026_21-05-57_1_Processed_27122026_thumbnail.jpg",
+      "title_candidates": {
+        "action_hook": "Main Event Entrance! | WR #23",
+        "curiosity": "Can We Win Main Event Entrance? | WR #23",
+        "walkthrough": "Week 23: Main Event Entrance | WR #23",
+        "search_guide": "How to Win Championship Gold | WR #23"
+      },
+      "duration_seconds": 241.870816,
+      "soundtrack_tracks": [],
+      "subtitles_burned": true,
+      "privacy_scanned": true,
+      "privacy_redacted": false,
+      "privacy_redactions_count": 0,
+      "ads_removed_count": 0,
+      "ads_removed": [],
+      "companion_short": {
+        "path": "data/shorts/short_ep23_ScreenRecording_12-26-2026_21-05-57_1_Processed_27122026.mp4",
+        "youtube_url": "https://youtu.be/PuUhxJTE05A",
+        "video_id": "PuUhxJTE05A",
+        "viral_moment": {
+          "start_time": 69.1,
+          "duration": 35.0,
+          "headline": "NEW CHAMPION?!",
+          "subtitle": "WORLD TITLE ON THE LINE",
+          "hook_type": "rare_loot",
+          "urgency_badge": "\ud83d\udd25 CHAMPIONSHIP CLASH! \ud83d\udd25"
+        },
+        "all_shorts": [
+          {
+            "path": "data/shorts/short_ep23_ScreenRecording_12-26-2026_21-05-57_1_Processed_27122026.mp4",
+            "youtube_url": "https://youtu.be/PuUhxJTE05A",
+            "video_id": "PuUhxJTE05A",
+            "viral_moment": {
+              "start_time": 69.1,
+              "duration": 35.0,
+              "headline": "NEW CHAMPION?!",
+              "subtitle": "WORLD TITLE ON THE LINE",
+              "hook_type": "rare_loot",
+              "urgency_badge": "\ud83d\udd25 CHAMPIONSHIP CLASH! \ud83d\udd25"
+            }
+          }
+        ]
+      },
+      "md5_checksum": "e2c945761d13174168618c1b61227d02"
+    }
   }
 ]
