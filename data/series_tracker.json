@@ -1,6 +1,6 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 22,
+  "current_episode": 23,
   "completed_episodes": [
     {
       "episode": 1,
@@ -148,6 +148,13 @@
       "video_id": "ef2VNx5p12Q",
       "youtube_url": "https://youtu.be/ef2VNx5p12Q",
       "job_id": "ef2VNx5p12Q"
+    },
+    {
+      "episode": 22,
+      "title": "Championship Run Week 22 | WR #22",
+      "video_id": "VMPFeTHOZWI",
+      "youtube_url": "https://youtu.be/VMPFeTHOZWI",
+      "job_id": "VMPFeTHOZWI"
     }
   ]
 }
