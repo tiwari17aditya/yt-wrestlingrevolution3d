@@ -1,6 +1,6 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 21,
+  "current_episode": 22,
   "completed_episodes": [
     {
       "episode": 1,
@@ -141,6 +141,13 @@
       "video_id": "M7ZI5IJJL6g",
       "youtube_url": "https://youtu.be/M7ZI5IJJL6g",
       "job_id": "M7ZI5IJJL6g"
+    },
+    {
+      "episode": 21,
+      "title": "Championship Run Week 21 | WR #21",
+      "video_id": "ef2VNx5p12Q",
+      "youtube_url": "https://youtu.be/ef2VNx5p12Q",
+      "job_id": "ef2VNx5p12Q"
     }
   ]
 }

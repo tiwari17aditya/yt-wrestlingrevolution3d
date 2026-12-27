@@ -445,8 +445,8 @@
       "title": "Locker Room Rivalry Clash | WR #14",
       "scheduled_publish_time_utc": "2026-12-27T05:30:00Z",
       "scheduled_publish_time_ist": "27 Dec 2026, 11:00 AM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/LKIBgwcmiRc",
       "enqueued_at_utc": "2026-12-24T02:20:22Z"
     },
@@ -669,7 +669,40 @@
       "status": "SCHEDULED",
       "youtube_url": "https://youtu.be/77IMYA2LpfQ",
       "enqueued_at_utc": "2026-12-27T02:34:06Z"
+    },
+    {
+      "episode_number": 21,
+      "video_id": "ef2VNx5p12Q",
+      "title": "Championship Run Week 21 | WR #21",
+      "scheduled_publish_time_utc": "2027-01-03T05:30:00Z",
+      "scheduled_publish_time_ist": "03 Jan 2027, 11:00 AM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/ef2VNx5p12Q",
+      "enqueued_at_utc": "2026-12-27T09:26:10Z"
+    },
+    {
+      "episode_number": 21,
+      "video_id": "v5cQK9KnRmw",
+      "title": "NEW CHAMPION?! - Ep #21 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2027-01-03T13:30:00Z",
+      "scheduled_publish_time_ist": "03 Jan 2027, 07:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/v5cQK9KnRmw",
+      "enqueued_at_utc": "2026-12-27T09:27:36Z"
+    },
+    {
+      "episode_number": 21,
+      "video_id": "wKzvOfsfYZw",
+      "title": "STEEL CAGE WAR! - Ep #21 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2027-01-03T23:30:00Z",
+      "scheduled_publish_time_ist": "04 Jan 2027, 05:00 AM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/wKzvOfsfYZw",
+      "enqueued_at_utc": "2026-12-27T09:27:39Z"
     }
   ],
-  "last_updated_utc": "2026-12-27T02:34:06Z"
+  "last_updated_utc": "2026-12-27T09:27:39Z"
 }
