@@ -467,8 +467,8 @@
       "title": "STEEL CAGE WAR! - Ep #14 | Wrestling Revolution #Shorts",
       "scheduled_publish_time_utc": "2026-12-27T23:30:00Z",
       "scheduled_publish_time_ist": "28 Dec 2026, 05:00 AM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/TMNZW_SrYvc",
       "enqueued_at_utc": "2026-12-24T02:21:57Z"
     },
@@ -757,7 +757,40 @@
       "status": "SCHEDULED",
       "youtube_url": "https://youtu.be/PuUhxJTE05A",
       "enqueued_at_utc": "2026-12-27T21:00:19Z"
+    },
+    {
+      "episode_number": 24,
+      "video_id": "uou4Ydc34RQ",
+      "title": "Championship Run Week 24 | WR #24",
+      "scheduled_publish_time_utc": "2027-01-06T09:30:00Z",
+      "scheduled_publish_time_ist": "06 Jan 2027, 03:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/uou4Ydc34RQ",
+      "enqueued_at_utc": "2026-12-28T00:53:08Z"
+    },
+    {
+      "episode_number": 24,
+      "video_id": "5--O_nbCvhU",
+      "title": "NEW CHAMPION?! - Ep #24 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2027-01-06T17:30:00Z",
+      "scheduled_publish_time_ist": "06 Jan 2027, 11:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/5--O_nbCvhU",
+      "enqueued_at_utc": "2026-12-28T00:54:30Z"
+    },
+    {
+      "episode_number": 24,
+      "video_id": "aOgTJlMim9w",
+      "title": "STEEL CAGE WAR! - Ep #24 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2027-01-07T03:30:00Z",
+      "scheduled_publish_time_ist": "07 Jan 2027, 09:00 AM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/aOgTJlMim9w",
+      "enqueued_at_utc": "2026-12-28T00:54:33Z"
     }
   ],
-  "last_updated_utc": "2026-12-27T21:00:19Z"
+  "last_updated_utc": "2026-12-28T00:54:33Z"
 }

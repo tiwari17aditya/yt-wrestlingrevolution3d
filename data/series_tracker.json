@@ -1,6 +1,6 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 24,
+  "current_episode": 25,
   "completed_episodes": [
     {
       "episode": 1,
@@ -162,6 +162,13 @@
       "video_id": "69uAit6R5js",
       "youtube_url": "https://youtu.be/69uAit6R5js",
       "job_id": "69uAit6R5js"
+    },
+    {
+      "episode": 24,
+      "title": "Championship Run Week 24 | WR #24",
+      "video_id": "uou4Ydc34RQ",
+      "youtube_url": "https://youtu.be/uou4Ydc34RQ",
+      "job_id": "uou4Ydc34RQ"
     }
   ]
 }
