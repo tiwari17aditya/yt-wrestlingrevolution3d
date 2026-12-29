@@ -500,8 +500,8 @@
       "title": "STEEL CAGE WAR! - Ep #15 | Wrestling Revolution #Shorts",
       "scheduled_publish_time_utc": "2026-12-29T03:30:00Z",
       "scheduled_publish_time_ist": "29 Dec 2026, 09:00 AM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/4jc2Wlr9eSE",
       "enqueued_at_utc": "2026-12-24T15:58:20Z"
     },
@@ -511,8 +511,8 @@
       "title": "Backstage Locker Brawl! | WR #16",
       "scheduled_publish_time_utc": "2026-12-29T09:30:00Z",
       "scheduled_publish_time_ist": "29 Dec 2026, 03:00 PM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/hRKhzjman-E",
       "enqueued_at_utc": "2026-12-25T21:43:55Z"
     },
@@ -790,7 +790,40 @@
       "status": "SCHEDULED",
       "youtube_url": "https://youtu.be/aOgTJlMim9w",
       "enqueued_at_utc": "2026-12-28T00:54:33Z"
+    },
+    {
+      "episode_number": 25,
+      "video_id": "zi8Chw6wfnY",
+      "title": "Championship Run Week 25 | WR #25",
+      "scheduled_publish_time_utc": "2027-01-07T09:30:00Z",
+      "scheduled_publish_time_ist": "07 Jan 2027, 03:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/zi8Chw6wfnY",
+      "enqueued_at_utc": "2026-12-29T10:03:58Z"
+    },
+    {
+      "episode_number": 25,
+      "video_id": "dwT9OSweUG8",
+      "title": "NEW CHAMPION?! - Ep #25 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2027-01-07T17:30:00Z",
+      "scheduled_publish_time_ist": "07 Jan 2027, 11:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/dwT9OSweUG8",
+      "enqueued_at_utc": "2026-12-29T10:05:09Z"
+    },
+    {
+      "episode_number": 25,
+      "video_id": "cpICDqaMdLs",
+      "title": "STEEL CAGE WAR! - Ep #25 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2027-01-08T03:30:00Z",
+      "scheduled_publish_time_ist": "08 Jan 2027, 09:00 AM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/cpICDqaMdLs",
+      "enqueued_at_utc": "2026-12-29T10:05:13Z"
     }
   ],
-  "last_updated_utc": "2026-12-28T18:37:36Z"
+  "last_updated_utc": "2026-12-29T10:05:13Z"
 }
