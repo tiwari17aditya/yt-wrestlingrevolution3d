@@ -544,8 +544,8 @@
       "title": "Championship Run Week 17 | WR #17",
       "scheduled_publish_time_utc": "2026-12-30T09:30:00Z",
       "scheduled_publish_time_ist": "30 Dec 2026, 03:00 PM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/CaNStOr1a7M",
       "enqueued_at_utc": "2026-12-26T02:02:05Z"
     },
@@ -858,5 +858,5 @@
       "enqueued_at_utc": "2026-12-29T18:57:56Z"
     }
   ],
-  "last_updated_utc": "2026-12-30T03:40:02Z"
+  "last_updated_utc": "2026-12-30T11:35:47Z"
 }
