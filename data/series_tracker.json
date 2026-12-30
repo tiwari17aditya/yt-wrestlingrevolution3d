@@ -1,6 +1,6 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 27,
+  "current_episode": 28,
   "completed_episodes": [
     {
       "episode": 1,
@@ -183,6 +183,13 @@
       "video_id": "2-NvEGcmbL4",
       "youtube_url": "https://youtu.be/2-NvEGcmbL4",
       "job_id": "2-NvEGcmbL4"
+    },
+    {
+      "episode": 27,
+      "title": "Championship Run Week 27 | WR #27",
+      "video_id": "skRF6doMhyc",
+      "youtube_url": "https://youtu.be/skRF6doMhyc",
+      "job_id": "skRF6doMhyc"
     }
   ]
 }
