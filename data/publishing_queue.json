@@ -533,8 +533,8 @@
       "title": "STEEL CAGE WAR! - Ep #16 | Wrestling Revolution #Shorts",
       "scheduled_publish_time_utc": "2026-12-30T03:30:00Z",
       "scheduled_publish_time_ist": "30 Dec 2026, 09:00 AM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/J5Dwr_dLw6U",
       "enqueued_at_utc": "2026-12-25T21:45:17Z"
     },
@@ -858,5 +858,5 @@
       "enqueued_at_utc": "2026-12-29T18:57:56Z"
     }
   ],
-  "last_updated_utc": "2026-12-29T18:57:56Z"
+  "last_updated_utc": "2026-12-30T03:40:02Z"
 }
