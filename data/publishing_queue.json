@@ -588,8 +588,8 @@
       "title": "NEW CHAMPION?! - Ep #18 | Wrestling Revolution #Shorts",
       "scheduled_publish_time_utc": "2026-12-31T17:30:00Z",
       "scheduled_publish_time_ist": "31 Dec 2026, 11:00 PM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/zKqQrL8DNX8",
       "enqueued_at_utc": "2026-12-26T19:25:10Z"
     },
@@ -988,7 +988,40 @@
       "status": "SCHEDULED",
       "youtube_url": "https://youtu.be/Bqd53jB-c-I",
       "enqueued_at_utc": "2026-12-31T16:16:58Z"
+    },
+    {
+      "episode_number": 31,
+      "video_id": "vVx7lIhhKmk",
+      "title": "Championship Run Week 31 | WR #31",
+      "scheduled_publish_time_utc": "2027-01-13T09:30:00Z",
+      "scheduled_publish_time_ist": "13 Jan 2027, 03:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/vVx7lIhhKmk",
+      "enqueued_at_utc": "2026-12-31T22:15:54Z"
+    },
+    {
+      "episode_number": 31,
+      "video_id": "bCIgnUFeMls",
+      "title": "NEW CHAMPION?! - Ep #31 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2027-01-13T17:30:00Z",
+      "scheduled_publish_time_ist": "13 Jan 2027, 11:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/bCIgnUFeMls",
+      "enqueued_at_utc": "2026-12-31T22:17:31Z"
+    },
+    {
+      "episode_number": 31,
+      "video_id": "bpUOzlhHM_0",
+      "title": "STEEL CAGE WAR! - Ep #31 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2027-01-14T03:30:00Z",
+      "scheduled_publish_time_ist": "14 Jan 2027, 09:00 AM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/bpUOzlhHM_0",
+      "enqueued_at_utc": "2026-12-31T22:17:36Z"
     }
   ],
-  "last_updated_utc": "2026-12-31T16:16:58Z"
+  "last_updated_utc": "2026-12-31T22:17:36Z"
 }
