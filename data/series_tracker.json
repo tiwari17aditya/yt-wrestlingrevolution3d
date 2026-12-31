@@ -1,6 +1,6 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 28,
+  "current_episode": 29,
   "completed_episodes": [
     {
       "episode": 1,
@@ -190,6 +190,13 @@
       "video_id": "skRF6doMhyc",
       "youtube_url": "https://youtu.be/skRF6doMhyc",
       "job_id": "skRF6doMhyc"
+    },
+    {
+      "episode": 28,
+      "title": "Championship Run Week 28 | WR #28",
+      "video_id": "jfPlxkvNu0k",
+      "youtube_url": "https://youtu.be/jfPlxkvNu0k",
+      "job_id": "jfPlxkvNu0k"
     }
   ]
 }

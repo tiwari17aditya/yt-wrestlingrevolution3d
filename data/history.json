@@ -2010,5 +2010,80 @@
       },
       "md5_checksum": "862467f29f14e31424ed1fb7103b3069"
     }
+  },
+  {
+    "job_id": "job_20261231_004718",
+    "timestamp": "2026-12-31T00:47:18.323712+00:00",
+    "input_filename": "ScreenRecording_12-29-2026 14-43-04_1.mp4",
+    "output_filename": "ScreenRecording_12-29-2026_14-43-04_1_Processed_31122026.mp4",
+    "status": "SUCCESS",
+    "video_id": "jfPlxkvNu0k",
+    "youtube_url": "https://youtu.be/jfPlxkvNu0k",
+    "details": {
+      "video_id": "jfPlxkvNu0k",
+      "youtube_url": "https://youtu.be/jfPlxkvNu0k",
+      "scheduled_publish_time_utc": "2027-01-10T05:30:00Z",
+      "scheduled_publish_time_ist": "10 Jan 2027, 11:00 AM IST",
+      "privacy_status": "private",
+      "video_output": "output/ScreenRecording_12-29-2026_14-43-04_1_Processed_31122026.mp4",
+      "metadata_output": "output/ScreenRecording_12-29-2026_14-43-04_1_Processed_31122026_metadata.json",
+      "thumbnail_output": "output/ScreenRecording_12-29-2026_14-43-04_1_Processed_31122026_thumbnail.jpg",
+      "title_candidates": {
+        "action_hook": "Championship Title Match! | WR #28",
+        "curiosity": "Can We Win Championship Title Match? | WR #28",
+        "walkthrough": "Week 28: Championship Title Match | WR #28",
+        "search_guide": "How to Win Championship Gold | WR #28"
+      },
+      "duration_seconds": 798.674104,
+      "soundtrack_tracks": [],
+      "subtitles_burned": true,
+      "privacy_scanned": true,
+      "privacy_redacted": false,
+      "privacy_redactions_count": 0,
+      "ads_removed_count": 0,
+      "ads_removed": [],
+      "companion_short": {
+        "path": "data/shorts/short_ep28_ScreenRecording_12-29-2026_14-43-04_1_Processed_31122026.mp4",
+        "youtube_url": "https://youtu.be/qvR1LlNW3wY",
+        "video_id": "qvR1LlNW3wY",
+        "viral_moment": {
+          "start_time": 177.5,
+          "duration": 35.0,
+          "headline": "NEW CHAMPION?!",
+          "subtitle": "WORLD TITLE ON THE LINE",
+          "hook_type": "rare_loot",
+          "urgency_badge": "\ud83d\udd25 CHAMPIONSHIP CLASH! \ud83d\udd25"
+        },
+        "all_shorts": [
+          {
+            "path": "data/shorts/short_ep28_ScreenRecording_12-29-2026_14-43-04_1_Processed_31122026.mp4",
+            "youtube_url": "https://youtu.be/qvR1LlNW3wY",
+            "video_id": "qvR1LlNW3wY",
+            "viral_moment": {
+              "start_time": 177.5,
+              "duration": 35.0,
+              "headline": "NEW CHAMPION?!",
+              "subtitle": "WORLD TITLE ON THE LINE",
+              "hook_type": "rare_loot",
+              "urgency_badge": "\ud83d\udd25 CHAMPIONSHIP CLASH! \ud83d\udd25"
+            }
+          },
+          {
+            "path": "data/shorts/short_ep28_clip2_ScreenRecording_12-29-2026_14-43-04_1_Processed_31122026.mp4",
+            "youtube_url": "https://youtu.be/WbHd1ddjORs",
+            "video_id": "WbHd1ddjORs",
+            "viral_moment": {
+              "start_time": 443.7,
+              "duration": 35.0,
+              "headline": "STEEL CAGE WAR!",
+              "subtitle": "TOP ROPE TABLE SMASH",
+              "hook_type": "rare_loot",
+              "urgency_badge": "\ud83d\udd25 INSANE HARDCORE SPOT! \ud83d\udd25"
+            }
+          }
+        ]
+      },
+      "md5_checksum": "c7c4391a2ce30ea3b30d9a8b56851dbf"
+    }
   }
 ]
