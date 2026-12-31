@@ -1,6 +1,6 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 30,
+  "current_episode": 31,
   "completed_episodes": [
     {
       "episode": 1,
@@ -204,6 +204,13 @@
       "video_id": "1NzYN9a4WZU",
       "youtube_url": "https://youtu.be/1NzYN9a4WZU",
       "job_id": "1NzYN9a4WZU"
+    },
+    {
+      "episode": 30,
+      "title": "Championship Run Week 30 | WR #30",
+      "video_id": "JEg2RQdS6yI",
+      "youtube_url": "https://youtu.be/JEg2RQdS6yI",
+      "job_id": "JEg2RQdS6yI"
     }
   ]
 }
