@@ -1,6 +1,6 @@
 {
   "series_name": "Wrestling Revolution",
-  "current_episode": 29,
+  "current_episode": 30,
   "completed_episodes": [
     {
       "episode": 1,
@@ -197,6 +197,13 @@
       "video_id": "jfPlxkvNu0k",
       "youtube_url": "https://youtu.be/jfPlxkvNu0k",
       "job_id": "jfPlxkvNu0k"
+    },
+    {
+      "episode": 29,
+      "title": "Championship Run Week 29 | WR #29",
+      "video_id": "1NzYN9a4WZU",
+      "youtube_url": "https://youtu.be/1NzYN9a4WZU",
+      "job_id": "1NzYN9a4WZU"
     }
   ]
 }
