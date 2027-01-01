@@ -599,8 +599,8 @@
       "title": "STEEL CAGE WAR! - Ep #18 | Wrestling Revolution #Shorts",
       "scheduled_publish_time_utc": "2027-01-01T03:30:00Z",
       "scheduled_publish_time_ist": "01 Jan 2027, 09:00 AM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/oSSOxU7LSI0",
       "enqueued_at_utc": "2026-12-26T19:25:20Z"
     },
@@ -610,8 +610,8 @@
       "title": "Championship Run Week 19 | WR #19",
       "scheduled_publish_time_utc": "2027-01-01T09:30:00Z",
       "scheduled_publish_time_ist": "01 Jan 2027, 03:00 PM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/QIQqXQvlV0I",
       "enqueued_at_utc": "2026-12-26T23:11:08Z"
     },
@@ -1021,7 +1021,40 @@
       "status": "SCHEDULED",
       "youtube_url": "https://youtu.be/bpUOzlhHM_0",
       "enqueued_at_utc": "2026-12-31T22:17:36Z"
+    },
+    {
+      "episode_number": 32,
+      "video_id": "7c6b_hUwB_g",
+      "title": "Championship Run Week 32 | WR #32",
+      "scheduled_publish_time_utc": "2027-01-14T09:30:00Z",
+      "scheduled_publish_time_ist": "14 Jan 2027, 03:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/7c6b_hUwB_g",
+      "enqueued_at_utc": "2027-01-01T10:17:06Z"
+    },
+    {
+      "episode_number": 32,
+      "video_id": "kR3CrheO53c",
+      "title": "NEW CHAMPION?! - Ep #32 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2027-01-14T17:30:00Z",
+      "scheduled_publish_time_ist": "14 Jan 2027, 11:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/kR3CrheO53c",
+      "enqueued_at_utc": "2027-01-01T10:18:13Z"
+    },
+    {
+      "episode_number": 32,
+      "video_id": "jKHg9mGuvhA",
+      "title": "STEEL CAGE WAR! - Ep #32 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2027-01-15T03:30:00Z",
+      "scheduled_publish_time_ist": "15 Jan 2027, 09:00 AM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/jKHg9mGuvhA",
+      "enqueued_at_utc": "2027-01-01T10:18:17Z"
     }
   ],
-  "last_updated_utc": "2026-12-31T22:17:36Z"
+  "last_updated_utc": "2027-01-01T10:18:17Z"
 }
