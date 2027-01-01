@@ -621,8 +621,8 @@
       "title": "NEW CHAMPION?! - Ep #19 | Wrestling Revolution #Shorts",
       "scheduled_publish_time_utc": "2027-01-01T17:30:00Z",
       "scheduled_publish_time_ist": "01 Jan 2027, 11:00 PM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/3NXYF84L6Hg",
       "enqueued_at_utc": "2026-12-26T23:12:42Z"
     },
@@ -1054,7 +1054,40 @@
       "status": "SCHEDULED",
       "youtube_url": "https://youtu.be/jKHg9mGuvhA",
       "enqueued_at_utc": "2027-01-01T10:18:17Z"
+    },
+    {
+      "episode_number": 33,
+      "video_id": "qlFQHNPihWc",
+      "title": "Squared Circle Ring Showdown! | WR #33",
+      "scheduled_publish_time_utc": "2027-01-15T09:30:00Z",
+      "scheduled_publish_time_ist": "15 Jan 2027, 03:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/qlFQHNPihWc",
+      "enqueued_at_utc": "2027-01-01T18:42:57Z"
+    },
+    {
+      "episode_number": 33,
+      "video_id": "i5BYfn-F2C8",
+      "title": "NEW CHAMPION?! - Ep #33 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2027-01-15T17:30:00Z",
+      "scheduled_publish_time_ist": "15 Jan 2027, 11:00 PM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/i5BYfn-F2C8",
+      "enqueued_at_utc": "2027-01-01T18:44:12Z"
+    },
+    {
+      "episode_number": 33,
+      "video_id": "hnszOihkOiI",
+      "title": "STEEL CAGE WAR! - Ep #33 | Wrestling Revolution #Shorts",
+      "scheduled_publish_time_utc": "2027-01-16T03:30:00Z",
+      "scheduled_publish_time_ist": "16 Jan 2027, 09:00 AM IST",
+      "privacy_status": "private",
+      "status": "SCHEDULED",
+      "youtube_url": "https://youtu.be/hnszOihkOiI",
+      "enqueued_at_utc": "2027-01-01T18:44:16Z"
     }
   ],
-  "last_updated_utc": "2027-01-01T10:18:17Z"
+  "last_updated_utc": "2027-01-01T18:44:16Z"
 }
