@@ -632,8 +632,8 @@
       "title": "STEEL CAGE WAR! - Ep #19 | Wrestling Revolution #Shorts",
       "scheduled_publish_time_utc": "2027-01-02T03:30:00Z",
       "scheduled_publish_time_ist": "02 Jan 2027, 09:00 AM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/sBmGhb00YsI",
       "enqueued_at_utc": "2026-12-26T23:12:45Z"
     },
@@ -643,8 +643,8 @@
       "title": "Championship Run Week 20 | WR #20",
       "scheduled_publish_time_utc": "2027-01-02T05:30:00Z",
       "scheduled_publish_time_ist": "02 Jan 2027, 11:00 AM IST",
-      "privacy_status": "private",
-      "status": "SCHEDULED",
+      "privacy_status": "public",
+      "status": "PUBLISHED",
       "youtube_url": "https://youtu.be/M7ZI5IJJL6g",
       "enqueued_at_utc": "2026-12-27T02:32:26Z"
     },
@@ -1089,5 +1089,5 @@
       "enqueued_at_utc": "2027-01-01T18:44:16Z"
     }
   ],
-  "last_updated_utc": "2027-01-01T18:44:16Z"
+  "last_updated_utc": "2027-01-02T05:48:02Z"
 }
