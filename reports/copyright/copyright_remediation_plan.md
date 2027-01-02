@@ -1,5 +1,5 @@
 # Wrestling Revolution — Copyright Remediation Report
-**Generated**: `2027-01-02 11:11:40 UTC` | **Total Videos**: `98` (`58` Public, `40` Scheduled/Private)
+**Generated**: `2027-01-02 11:27:14 UTC` | **Total Videos**: `98` (`58` Public, `40` Scheduled/Private)
 **Drive Output/videos Archive Files Available**: `14`
 **Metadata Copyright Risk Hits**: `0`
 
@@ -14,7 +14,7 @@ Run `python scripts/remediate_copyright.py --remux-scheduled` to produce copyrig
 |:---|:---|:---:|:---|:---|:---|
 | Ep #20 | `c30hQ-2GUtw` | `private` | 2027-01-02T13:30:00Z | NEW CHAMPION?! - Ep #20 | Wrestling Revolu | [Studio Copyright](https://studio.youtube.com/video/c30hQ-2GUtw/copyright) |
 | Ep #20 | `77IMYA2LpfQ` | `private` | 2027-01-02T23:30:00Z | STEEL CAGE WAR! - Ep #20 | Wrestling Revol | [Studio Copyright](https://studio.youtube.com/video/77IMYA2LpfQ/copyright) |
-| Ep #21 | `ef2VNx5p12Q` | `private` | 2027-01-03T05:30:00Z | Championship Run Week 21 | WR #21 | [Studio Copyright](https://studio.youtube.com/video/ef2VNx5p12Q/copyright) |
+| Ep #21 | `gVVXew3tdeY` | `private` | 2027-01-03T05:30:00Z | Championship Run Week 21 | WR #21 | [Studio Copyright](https://studio.youtube.com/video/gVVXew3tdeY/copyright) |
 | Ep #21 | `v5cQK9KnRmw` | `private` | 2027-01-03T13:30:00Z | NEW CHAMPION?! - Ep #21 | Wrestling Revolu | [Studio Copyright](https://studio.youtube.com/video/v5cQK9KnRmw/copyright) |
 | Ep #21 | `wKzvOfsfYZw` | `private` | 2027-01-03T23:30:00Z | STEEL CAGE WAR! - Ep #21 | Wrestling Revol | [Studio Copyright](https://studio.youtube.com/video/wKzvOfsfYZw/copyright) |
 | Ep #22 | `VMPFeTHOZWI` | `private` | 2027-01-04T09:30:00Z | Championship Run Week 22 | WR #22 | [Studio Copyright](https://studio.youtube.com/video/VMPFeTHOZWI/copyright) |
