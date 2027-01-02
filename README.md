@@ -8,7 +8,7 @@ The pipeline automates the end-to-end publishing journey:
 1. **Google Drive & Local Ingestion**: Monitors incoming gameplay video uploads (`Input/`), paginating Drive queries and sorting chronologically by mobile device recording timestamp (`ScreenRecording_MM-DD-YYYY HH-MM-SS`) with automatic historical backfill priority and strict folder containment locked to `MyDrive -> youtube-projects -> Wrestling-Revolution`.
 2. **Privacy Filter First (Optional Ad/Idle Trimming)**: Runs OCR privacy scanning (`PRIVACY_SCAN_ENABLED="true"`) to blur/redact sensitive notifications and personal popups while keeping idle/delayed-time trimming disabled by default (`REMOVE_IDLE_SEGMENTS="false"`).
 3. **Gameplay Context & Native YouTube Closed Captions (CC)**: Generates synchronized chapter markers and `.srt` closed captions uploaded directly to YouTube's native CC player, keeping video frames clean without burned-in visual clutter (`BURN_IN_SUBTITLES="false"`).
-4. **Original Gameplay Audio Default & Optional Commentary**: Preserves 100% original gameplay audio by default (`MUTE_RAW_AUDIO="false"`, `ENABLE_BGM_SOUNDTRACK="false"`, `ENABLE_VOICE_COMMENTARY="false"`) with zero third-party copyrighted audio or trademarked tags, while keeping full pro-wrestling commentary & multi-language dubbing ready when enabled.
+4. **CopyrightShield & Procedural Zero-Copyright Audio (`COPYRIGHT_SHIELD_ENABLED="true"`)**: Strips copyrighted in-game theme/entrance music (`MUTE_RAW_AUDIO="true"`, `ENABLE_BGM_SOUNDTRACK="false"`) on both Long-Form videos and Shorts, synthesizing original FFmpeg `lavfi` procedural arena ambience with pre-upload stream & trademark sanitization (`src/privacy/copyright_shield.py`).
 5. **Clean Video Entry (Profile Screen Disabled)**: Defaults to `INTRO_STYLE="none"` and `EXPOSE_PLAYER_PROFILE="false"` so gameplay starts directly without profile bumpers or overlays.
 6. **Zero-Copyright Procedural Outro Tail**: Appends a 9.5s *Wrestling Revolution* animated Like/Share/Subscribe outro (`assets/animations/like_share_subscribe_endcredits.mp4`) backed by procedural FFmpeg chime/pad synthesis.
 7. **FFmpeg Video Composite**: Renders high-definition `1080p` 60fps YouTube-optimized MP4 output with non-intrusive Like/Subscribe toast overlays (`<Title>_Processed_<DDMMYYYY>.mp4`).
@@ -190,6 +190,7 @@ python scripts/generate_thumbnail.py --episode 13 --upload --video-id <ID>
 ## Documentation Links
 
 - [System Architecture](docs/ARCHITECTURE.md)
+- [Copyright Protection & Remediation](docs/COPYRIGHT_PROTECTION.md)
 - [Developer Guide & Testing](docs/DEVELOPMENT.md)
 - [Gmail Single-Folder Filter Setup](docs/GMAIL_FILTER_SETUP.md)
 - [Changelog](CHANGELOG.md)

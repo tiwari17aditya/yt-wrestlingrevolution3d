@@ -620,6 +620,8 @@ class ShortsGenerator:
         burn_captions: bool = True,
         caption_cues: Optional[List[Any]] = None,
         events: Optional[List[Any]] = None,
+        mute_raw_audio: bool = False,
+        replacement_audio: Optional[Path] = None,
     ) -> Path:
         """Renders a vertical 1080x1920 YouTube Short clip using FFmpeg."""
         if not input_video.exists():
@@ -694,6 +696,9 @@ class ShortsGenerator:
 
         output_path.parent.mkdir(parents=True, exist_ok=True)
 
+        has_replacement_audio = replacement_audio is not None and Path(replacement_audio).exists()
+        audio_fade_st = max(0.0, duration - 1.0)
+
         cmd = [
             "ffmpeg",
             "-y",
@@ -701,9 +706,30 @@ class ShortsGenerator:
             "-t", str(duration),
             "-i", str(input_video),
             "-i", str(overlay_png),
+        ]
+        if has_replacement_audio:
+            cmd.extend(["-stream_loop", "-1", "-i", str(replacement_audio)])
+            filter_graph = (
+                f"{filter_graph};"
+                f"[2:a]atrim=duration={duration:.3f},asetpts=PTS-STARTPTS,"
+                f"afade=t=out:st={audio_fade_st:.2f}:d=1.0,"
+                f"aformat=sample_rates=44100:channel_layouts=stereo[aout]"
+            )
+            audio_map_args = ["-map", "[aout]"]
+        elif mute_raw_audio:
+            filter_graph = (
+                f"{filter_graph};"
+                f"anullsrc=r=44100:cl=stereo:d={duration:.3f},"
+                f"aformat=sample_rates=44100:channel_layouts=stereo[aout]"
+            )
+            audio_map_args = ["-map", "[aout]"]
+        else:
+            audio_map_args = ["-map", "0:a?"]
+
+        cmd.extend([
             "-filter_complex", filter_graph,
             "-map", "[outv]",
-            "-map", "0:a?",
+            *audio_map_args,
             "-avoid_negative_ts", "make_zero",
             "-aspect", "9:16",
             "-pix_fmt", "yuv420p",
@@ -714,7 +740,7 @@ class ShortsGenerator:
             "-b:a", "192k",
             "-movflags", "+faststart",
             str(output_path),
-        ]
+        ])
 
         logger.info(
             f"Rendering YouTube Short: {output_path} (Start: {start_time}s, Duration: {duration}s, Mode: {resolved_crop})"

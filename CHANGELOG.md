@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] - 2027-01-02
+
+### Added & Fixed
+- **Pre-Upload Copyright Protection Layer (`src/privacy/copyright_shield.py`, `src/config.py`, `src/main.py`, `.github/workflows/scheduled_pipeline.yml`)**:
+  - Added `CopyrightShield` (`BaseCopyrightShield`) enforcing pre-upload copyright isolation across **both** Long-Form episodes and Shorts (`COPYRIGHT_SHIELD_ENABLED=true`, `COPYRIGHT_AUDIO_MODE=procedural`, `MUTE_RAW_AUDIO=true`, `ENABLE_BGM_SOUNDTRACK=false`).
+  - Strips raw in-game copyrighted background/entrance music (`[0:a]`) and replaces audio with `100%` original FFmpeg `lavfi`-synthesized stadium room ambience + harmonic pad (`procedural`) or digital silence (`mute`) with zero external MP3/song samples.
+  - Added trademark, PPV, music-attribution, and fair-use boilerplate sanitization (`sanitize_metadata`) across titles, descriptions, tags, and localized metadata, plus `ffprobe` stream audit (`audit_rendered_video`) prior to YouTube upload.
+- **Audio Mute Fixes (`src/processor/video_processor.py`, `src/processor/shorts_generator.py`)**:
+  - Fixed `VideoProcessor` ignoring `mute_raw_audio=True` when `music_file=None`, and added `mute_raw_audio` + `replacement_audio` parameters to `ShortsGenerator.generate_short()`.
+- **Current & Scheduled Content Remediation (`scripts/remediate_copyright.py`, `docs/COPYRIGHT_PROTECTION.md`)**:
+  - Added channel audit (`--audit`), live metadata scrubber (`--sanitize-metadata`), and Drive-backup stream-copy audio replacer (`--remux-scheduled`), plus generated initial `reports/copyright/copyright_remediation_plan.md` across all 98 live/scheduled WR videos.
+
 ## [1.2.3] - 2026-12-21
 
 ### Fixed

@@ -389,16 +389,46 @@ def run_pipeline(
             ]
             sub_path = None
 
-        # Step 3: Optional Background Music Looping (skipped when using original video audio only)
+        # Step 3: Copyright-Safe Audio Synthesis or Background Music Looping
         video_duration = processor.get_video_duration(working_video_path)
         music_file = None
         track_sequence = []
+        cp_cfg = getattr(settings, "copyright", None)
+        copyright_shield_enabled = getattr(cp_cfg, "enabled", True) if cp_cfg else True
+        copyright_audio_mode = getattr(cp_cfg, "audio_mode", "procedural") if cp_cfg else "procedural"
+        effective_mute_raw = settings.processing.mute_raw_audio
+
+        from src.privacy.copyright_shield import CopyrightShield
+        copyright_shield = CopyrightShield(
+            enabled=copyright_shield_enabled,
+            audio_mode=copyright_audio_mode,
+        )
+
+        if copyright_shield.enabled and copyright_shield.audio_mode in ("procedural", "mute"):
+            effective_mute_raw = True
+
         should_mix_bgm = getattr(settings.processing, "enable_bgm_soundtrack", False) or (
             getattr(settings, "commentary", None)
             and settings.commentary.enabled
             and getattr(settings.commentary, "include_bgm", False)
         )
-        if should_mix_bgm:
+        if copyright_shield.enabled and copyright_shield.audio_mode in ("procedural", "mute") and not getattr(settings.processing, "enable_bgm_soundtrack", False):
+            try:
+                shield_audio_path = settings.processing.temp_dir / f"{input_video_path.stem}_copyright_safe.m4a"
+                music_file = copyright_shield.prepare_copyright_safe_audio(
+                    duration=video_duration,
+                    output_path=shield_audio_path,
+                    mode=copyright_shield.audio_mode,
+                    episode_number=title_mgr.get_current_episode(),
+                )
+                logger.info(
+                    f"Step 3/6: CopyrightShield active ({copyright_shield.audio_mode}) — "
+                    f"raw game audio stripped to eliminate Content ID risk."
+                )
+            except Exception as cse:
+                logger.warning(f"CopyrightShield audio synthesis degraded ({cse}); enforcing silent mute.")
+                music_file = None
+        elif should_mix_bgm:
             try:
                 logger.info("Step 3/6: Generating randomized background audio loop")
                 stitched_audio_path = settings.processing.temp_dir / f"{input_video_path.stem}_bgm_loop.m4a"
@@ -627,7 +657,7 @@ def run_pipeline(
                 ducking_db=settings.processing.audio_ducking_db,
                 preset=settings.processing.video_preset,
                 outro_tail=outro_tail_clip,
-                mute_raw_audio=settings.processing.mute_raw_audio,
+                mute_raw_audio=effective_mute_raw,
                 like_prompt_png=like_prompt_png,
                 like_prompt_enable=like_prompt_enable,
             )
@@ -833,6 +863,38 @@ def run_pipeline(
             except Exception as qse:
                 logger.warning(f"Could not compute scheduled slot from queue manager: {qse}")
 
+        # Step 4.9: CopyrightShield Pre-Upload Metadata Sanitization & Stream Audit
+        if copyright_shield.enabled:
+            try:
+                if getattr(cp_cfg, "sanitize_metadata", True):
+                    metadata, s_fields, s_hits = copyright_shield.sanitize_metadata(metadata)
+                    if s_hits:
+                        logger.info(
+                            f"CopyrightShield sanitized {len(s_hits)} risky term(s) across {s_fields}: {s_hits}"
+                        )
+                audit_res = copyright_shield.audit_rendered_video(
+                    output_path,
+                    metadata=None,
+                    require_raw_stripped=getattr(cp_cfg, "strict_pre_upload_audit", True),
+                )
+                logger.info(
+                    f"CopyrightShield Pre-Upload Audit: passed={audit_res.passed} | "
+                    f"audio_mode={audit_res.audio_mode} | raw_stripped={audit_res.raw_audio_stripped} | "
+                    f"codec={audit_res.audio_codec} | duration={audit_res.duration_seconds:.1f}s"
+                )
+                if not audit_res.passed and getattr(cp_cfg, "strict_pre_upload_audit", True):
+                    raise PublishingError(
+                        operation="copyright_shield_audit",
+                        root_cause="; ".join(audit_res.warnings) or "CopyrightShield pre-upload check failed",
+                        recovery_action="Ensure COPYRIGHT_AUDIO_MODE is 'procedural' or 'mute'.",
+                        file_path=str(output_path),
+                        status="FAILED",
+                    )
+            except PublishingError:
+                raise
+            except Exception as audit_err:
+                logger.warning(f"CopyrightShield pre-upload audit warning: {audit_err}")
+
         metadata_json_path = output_path.with_name(f"{output_path.stem}_metadata.json")
         try:
             publisher.export_metadata_json(metadata, metadata_json_path)
@@ -968,6 +1030,8 @@ def run_pipeline(
                                 privacy_status=shorts_settings.privacy_status,
                                 playlist_title=target_playlist_title,
                             )
+                            if copyright_shield.enabled and getattr(cp_cfg, "sanitize_metadata", True):
+                                short_metadata, _, _ = copyright_shield.sanitize_metadata(short_metadata)
 
                             logger.info(f"Uploading companion Short #{clip_idx} to YouTube: {short_path.name}")
                             short_youtube_url = publisher.upload_video(short_path, short_metadata)

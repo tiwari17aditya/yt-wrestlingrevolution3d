@@ -152,7 +152,7 @@ class ProcessingSettings(BaseModel):
     target_fps: int = Field(default_factory=lambda: _safe_int(os.getenv("VIDEO_TARGET_FPS"), 60))
     audio_ducking_db: str = Field(default_factory=lambda: os.getenv("VIDEO_AUDIO_DUCKING_DB", "-15dB"))
     mute_raw_audio: bool = Field(
-        default_factory=lambda: os.getenv("MUTE_RAW_AUDIO", "false").lower() == "true"
+        default_factory=lambda: os.getenv("MUTE_RAW_AUDIO", "true").lower() == "true"
     )
     enable_bgm_soundtrack: bool = Field(
         default_factory=lambda: os.getenv("ENABLE_BGM_SOUNDTRACK", "false").lower() == "true"
@@ -364,6 +364,23 @@ class ShortsSettings(BaseModel):
     )
 
 
+class CopyrightSettings(BaseModel):
+    """Pre-upload copyright isolation & audio sanitization settings."""
+
+    enabled: bool = Field(
+        default_factory=lambda: os.getenv("COPYRIGHT_SHIELD_ENABLED", "true").lower() == "true"
+    )
+    audio_mode: str = Field(
+        default_factory=lambda: os.getenv("COPYRIGHT_AUDIO_MODE", "procedural").lower().strip()
+    )
+    sanitize_metadata: bool = Field(
+        default_factory=lambda: os.getenv("COPYRIGHT_SANITIZE_METADATA", "true").lower() == "true"
+    )
+    strict_pre_upload_audit: bool = Field(
+        default_factory=lambda: os.getenv("COPYRIGHT_STRICT_AUDIT", "true").lower() == "true"
+    )
+
+
 class PipelineSettings(BaseModel):
     environment: str = Field(default_factory=lambda: os.getenv("ENVIRONMENT", "development"))
     log_level: str = Field(default_factory=lambda: os.getenv("LOG_LEVEL", "INFO"))
@@ -377,6 +394,7 @@ class PipelineSettings(BaseModel):
     processing: ProcessingSettings = Field(default_factory=ProcessingSettings)
     commentary: CommentarySettings = Field(default_factory=CommentarySettings)
     shorts: ShortsSettings = Field(default_factory=ShortsSettings)
+    copyright: CopyrightSettings = Field(default_factory=CopyrightSettings)
 
 
 def get_settings() -> PipelineSettings:

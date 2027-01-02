@@ -155,9 +155,15 @@ class VideoProcessor:
                         f"[0:a][bg]amix=inputs=2:duration=first:dropout_transition=2,aformat=sample_rates=44100:channel_layouts=stereo,afade=t=out:st={fade_start:.2f}:d={fade_dur:.2f}[a0];"
                     )
             else:
-                audio_chain = (
-                    f"[0:a]aformat=sample_rates=44100:channel_layouts=stereo,afade=t=out:st={fade_start:.2f}:d={fade_dur:.2f}[a0];"
-                )
+                if mute_raw_audio:
+                    audio_chain = (
+                        f"anullsrc=r=44100:cl=stereo:d={max(1.0, main_dur):.3f},"
+                        f"aformat=sample_rates=44100:channel_layouts=stereo[a0];"
+                    )
+                else:
+                    audio_chain = (
+                        f"[0:a]aformat=sample_rates=44100:channel_layouts=stereo,afade=t=out:st={fade_start:.2f}:d={fade_dur:.2f}[a0];"
+                    )
 
             outro_a_chain = f"[{outro_idx}:a]aformat=sample_rates=44100:channel_layouts=stereo,afade=t=in:st=0:d={fade_dur:.2f}[a1];"
             concat_chain = "[v0][a0][v1][a1]concat=n=2:v=1:a=1[vout][aout]"
@@ -200,6 +206,17 @@ class VideoProcessor:
                     "-map", "[vout]",
                     "-map", "[aout]",
                 ])
+            elif mute_raw_audio:
+                filter_complex = (
+                    f"{v_chain};"
+                    f"anullsrc=r=44100:cl=stereo,aformat=sample_rates=44100:channel_layouts=stereo[aout]"
+                )
+                cmd.extend([
+                    "-filter_complex", filter_complex,
+                    "-map", "[vout]",
+                    "-map", "[aout]",
+                    "-shortest",
+                ])
             else:
                 cmd.extend([
                     "-filter_complex", v_chain,
@@ -207,8 +224,15 @@ class VideoProcessor:
                     "-map", "0:a?",
                 ])
         elif video_filters:
-            cmd.extend(["-vf", ",".join(video_filters)])
-            cmd.extend(["-map", "0:v", "-map", "0:a?"])
+            if mute_raw_audio:
+                filter_complex = (
+                    f"[0:v]{','.join(video_filters)}[vout];"
+                    f"anullsrc=r=44100:cl=stereo,aformat=sample_rates=44100:channel_layouts=stereo[aout]"
+                )
+                cmd.extend(["-filter_complex", filter_complex, "-map", "[vout]", "-map", "[aout]", "-shortest"])
+            else:
+                cmd.extend(["-vf", ",".join(video_filters)])
+                cmd.extend(["-map", "0:v", "-map", "0:a?"])
         elif has_music:
             if mute_raw_audio:
                 filter_complex = (
